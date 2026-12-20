@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="it" class="">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>404 – Pagina non trovata | T-Ai</title>
+ <link rel="icon" href="icon.png?v=3" type="image/png">
+ <link rel="apple-touch-icon" href="icon.png?v=3">
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script>tailwind.config = { darkMode: 'class' }</script>
+ <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+ <style>
+  * { font-family: 'Ubuntu', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+  .tai-glow { animation: tailPulse 3s ease-in-out infinite; }
+  @keyframes tailPulse {
+   0%, 100% { opacity: 0.6; transform: scale(1); }
+   50% { opacity: 1; transform: scale(1.04); }
+  }
+  .float-in { animation: floatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes floatIn {
+   from { opacity: 0; transform: translateY(24px); }
+   to  { opacity: 1; transform: translateY(0); }
+  }
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+ </style>
+
+<style>
+ html.a11y-font-large { font-size: 115% !important; }
+ html.a11y-font-xlarge { font-size: 130% !important; }
+ html.a11y-font-xxlarge { font-size: 145% !important; }
+ html.a11y-high-contrast { filter: contrast(125%); }
+ html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+ html.a11y-focus-ring *:focus-visible { outline: 3px solid #3b82f6 !important; outline-offset: 2px !important; }
+</style>
+
+<style id="tai-global-a11y-css">
+  html.a11y-font-large { font-size: 115% !important; }
+  html.a11y-font-xlarge { font-size: 130% !important; }
+  html.a11y-font-xxlarge { font-size: 145% !important; }
+  html.a11y-high-contrast { filter: contrast(125%); }
+  html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+  html.a11y-focus-ring *:focus-visible { outline: 3px solid #000000 !important; outline-offset: 2px !important; }
+  .dark html.a11y-focus-ring *:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px !important; }
+  html.a11y-line-height * { line-height: 1.8 !important; }
+  html.a11y-dyslexic-font * { font-family: 'Comic Sans MS', 'Chalkboard SE', 'OpenDyslexic', sans-serif !important; }
+  html.a11y-monochrome { filter: grayscale(100%) !important; }
+</style>
+  <link rel="stylesheet" href="site-theme.css?v=2">
+ <link rel="stylesheet" href="ubuntu-font.css">
+</head>
+<body class="min-h-screen bg-white dark:bg-[#131314] text-[#1f1f1f] dark:text-[#e3e3e3] antialiased flex flex-col">
+
+ <!-- Universal Loading Splash Screen (3 Seconds for Standard Pages) -->
+ <div id="loadingScreen" style="position: fixed; inset: 0; z-index: 99999; background: #000000 !important; color: #ffffff !important; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.4s ease, visibility 0.4s ease; cursor: pointer;">
+  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; max-width: 90%; color: #ffffff !important;">
+   <img src="icon.png?v=3" alt="T-Ai Logo" style="width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;">
+   
+   <div style="width: 32px; height: 32px; border: 3px solid rgba(255, 255, 255, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spinnerPulse 0.75s linear infinite;"></div>
+   
+   <span style="color: #ffffff !important; font-size: 15px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;">T-Ai</span>
+   
+   <p id="loadingDelayedNotice" style="display: none; color: #f3f4f6 !important; font-size: 13px; font-weight: 500; margin-top: 8px; max-width: 280px; line-height: 1.4; opacity: 0; transition: opacity 0.3s ease;">
+    Caricamento sta prendendo più del previsto
+   </p>
+  </div>
+ </div>
+
+ <script>
+  (function() {
+    function hideSplashScreen() {
+      const loader = document.getElementById('loadingScreen');
+      if (loader) {
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        setTimeout(() => {
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 400);
+      }
+    }
+
+    const loaderEl = document.getElementById('loadingScreen');
+    if (loaderEl) loaderEl.addEventListener('click', hideSplashScreen);
+
+    setTimeout(() => {
+      const notice = document.getElementById('loadingDelayedNotice');
+      if (notice) {
+        notice.style.display = 'block';
+        setTimeout(() => { notice.style.opacity = '1'; }, 20);
+      }
+    }, 2200);
+
+    // 3 Seconds for Standard Pages
+    setTimeout(hideSplashScreen, 3000);
+
+    window.addEventListener('load', () => {
+      setTimeout(hideSplashScreen, 2000);
+    });
+  })();
+ </script>
+
+ <header class="sticky top-0 z-20 bg-white/85 dark:bg-[#131314]/85 backdrop-blur-xl border-b border-[#e5e7eb] dark:border-[#282a2c]">
+  <div class="flex items-center justify-between px-4 py-3 max-w-[900px] mx-auto w-full">
+   <a href="index.html" class="flex items-center gap-2.5 hover:opacity-80 transition">
+    <img src="icon.png?v=3" alt="T-Ai" class="w-8 h-8 rounded-xl">
+    <span class="font-bold text-[17px]">T-Ai</span>
+   </a>
+   <button id="darkBtn" onclick="toggleDark()" class="p-2.5 hover:bg-[#f0f4f9] dark:hover:bg-[#1e1f20] rounded-full transition">
+    <i data-lucide="moon" id="darkIcon" class="w-5 h-5"></i>
+   </button>
+  </div>
+ </header>
+
+ <main class="flex-1 flex items-center justify-center px-4 py-16">
+  <div class="text-center max-w-[480px] w-full space-y-6">
+   <div class="float-in">
+    <div class="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-[#f0f4f9] dark:bg-[#1e1f20] border border-[#e5e7eb] dark:border-[#282a2c] mb-6 tai-glow mx-auto">
+     <img src="icon.png?v=3" alt="T-Ai" class="w-14 h-14 rounded-2xl">
+    </div>
+    <p class="text-[80px] sm:text-[96px] font-extrabold leading-none text-[#e5e7eb] dark:text-[#282a2c] select-none">404</p>
+   </div>
+   <div class="float-in delay-100 space-y-3">
+    <h1 class="text-[26px] sm:text-[32px] font-bold">Pagina non trovata</h1>
+    <p class="text-[15px] text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     La pagina che stai cercando non esiste o è stata spostata.<br>Torna alla chat e riprova.
+    </p>
+   </div>
+   <div class="float-in delay-200 flex flex-col sm:flex-row gap-3 justify-center pt-2">
+    <a href="index.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#1f1f1f] dark:bg-white text-white dark:text-[#1f1f1f] font-semibold text-[14px] hover:opacity-90 transition">
+     <i data-lucide="message-circle" class="w-4 h-4"></i> Vai alla Chat
+    </a>
+    <a href="chat-now.html" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#f0f4f9] dark:bg-[#1e1f20] border border-[#e5e7eb] dark:border-[#282a2c] font-semibold text-[14px] hover:bg-[#e4e8ee] dark:hover:bg-[#282a2c] transition">
+     <i data-lucide="user" class="w-4 h-4"></i> Account
+    </a>
+   </div>
+   <div class="float-in delay-300 pt-4 border-t border-[#e5e7eb] dark:border-[#282a2c]">
+    <p class="text-[12px] text-[#9aa0a6] mb-3">Link utili</p>
+    <div class="flex flex-wrap gap-2 justify-center">
+     <a href="terms.html" class="text-[13px] text-[#5f6368] dark:text-[#9aa0a6] hover:text-[#1f1f1f] dark:hover:text-[#e3e3e3] underline transition">Termini</a>
+     <span class="text-[#d1d5db] dark:text-[#3c3c3c]">·</span>
+     <a href="privacy.html" class="text-[13px] text-[#5f6368] dark:text-[#9aa0a6] hover:text-[#1f1f1f] dark:hover:text-[#e3e3e3] underline transition">Privacy</a>
+     <span class="text-[#d1d5db] dark:text-[#3c3c3c]">·</span>
+     <a href="install.html" class="text-[13px] text-[#5f6368] dark:text-[#9aa0a6] hover:text-[#1f1f1f] dark:hover:text-[#e3e3e3] underline transition">Installa</a>
+     <span class="text-[#d1d5db] dark:text-[#3c3c3c]">·</span>
+     <a href="features.html" class="text-[13px] text-[#5f6368] dark:text-[#9aa0a6] hover:text-[#1f1f1f] dark:hover:text-[#e3e3e3] underline transition">Funzioni</a>
+    </div>
+   </div>
+  </div>
+ </main>
+
+ <script>
+  let isDark = localStorage.getItem('tai-dark') === 'true';
+  const icon = document.getElementById('darkIcon');
+  function applyDark() {
+   document.documentElement.classList.toggle('dark', isDark);
+   icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+   if (window.lucide) lucide.createIcons();
+  }
+  function toggleDark() { isDark = !isDark; localStorage.setItem('tai-dark', isDark); applyDark(); }
+  applyDark();
+  lucide.createIcons();
+ </script>
+
+<script>
+ function applyGlobalAccessibility() {
+  const font = localStorage.getItem('tai-a11y-fontsize') || 'normal';
+  const highContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+  const reduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+  const focusRing = localStorage.getItem('tai-a11y-focusring') === 'true';
+
+  const docEl = document.documentElement;
+  docEl.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-font-xxlarge');
+  if (font === 'large') docEl.classList.add('a11y-font-large');
+  else if (font === 'xlarge') docEl.classList.add('a11y-font-xlarge');
+  else if (font === 'xxlarge') docEl.classList.add('a11y-font-xxlarge');
+
+  docEl.classList.toggle('a11y-high-contrast', highContrast);
+  docEl.classList.toggle('a11y-reduce-motion', reduceMotion);
+  docEl.classList.toggle('a11y-focus-ring', focusRing);
+ }
+ applyGlobalAccessibility();
+</script>
+
+<script id="tai-global-a11y-js">
+  function applyGlobalAccessibility() {
+    const font = localStorage.getItem('tai-a11y-fontsize') || 'normal';
+    const highContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+    const reduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+    const focusRing = localStorage.getItem('tai-a11y-focusring') === 'true';
+    const lineHeight = localStorage.getItem('tai-a11y-lineheight') === 'true';
+    const dyslexicFont = localStorage.getItem('tai-a11y-dyslexic') === 'true';
+    const monochrome = localStorage.getItem('tai-a11y-monochrome') === 'true';
+
+    const docEl = document.documentElement;
+    docEl.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-font-xxlarge');
+    if (font === 'large') docEl.classList.add('a11y-font-large');
+    else if (font === 'xlarge') docEl.classList.add('a11y-font-xlarge');
+    else if (font === 'xxlarge') docEl.classList.add('a11y-font-xxlarge');
+
+    docEl.classList.toggle('a11y-high-contrast', highContrast);
+    docEl.classList.toggle('a11y-reduce-motion', reduceMotion);
+    docEl.classList.toggle('a11y-focus-ring', focusRing);
+    docEl.classList.toggle('a11y-line-height', lineHeight);
+    docEl.classList.toggle('a11y-dyslexic-font', dyslexicFont);
+    docEl.classList.toggle('a11y-monochrome', monochrome);
+
+    if (typeof updateAccessibilityUI === 'function') {
+      updateAccessibilityUI();
+    }
+  }
+  applyGlobalAccessibility();
+</script>
+</body>
+</html>

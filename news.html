@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="it" class="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Skola ChatBot patches</title>
+  <link rel="canonical" href="https://chatbot.skola-app.org/news.html">
+  <link rel="icon" href="icon.png?v=3">
+  <link rel="apple-touch-icon" href="icon.png?v=3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Skola ChatBot">
+
+  <!-- Tailwind & Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    * { font-family: 'Ubuntu', system-ui, -apple-system, sans-serif; box-sizing: border-box; }
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .dark body, html.dark body {
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    .patch-card {
+      background-color: #f7f7f8;
+      border: 1px solid #e5e7eb;
+      border-radius: 24px;
+      transition: border-color 0.2s ease;
+    }
+    .dark .patch-card {
+      background-color: #292929 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+    }
+  </style>
+  <link rel="stylesheet" href="site-theme.css?v=2">
+ <link rel="stylesheet" href="ubuntu-font.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Top Simple Navigation Bar -->
+  <header class="w-full border-b border-black/10 dark:border-white/10 px-4 py-3 sticky top-0 z-30 bg-white/90 dark:bg-black/90 backdrop-blur-md">
+    <div class="max-w-[820px] mx-auto flex items-center justify-between">
+      <a href="app/" class="flex items-center gap-2 text-[14px] font-semibold text-black dark:text-white hover:opacity-80 transition no-underline">
+        <i data-lucide="arrow-left" class="w-4.5 h-4.5"></i>
+        <span>Torna alla Chat</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleTheme()" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-black dark:text-white transition" title="Cambia tema">
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-[820px] mx-auto w-full px-4 py-8 sm:py-12">
+    
+    <!-- Title & Subtitle -->
+    <div class="mb-8 sm:mb-10">
+      <h1 class="text-[32px] sm:text-[42px] font-black tracking-tight text-black dark:text-white leading-tight">
+        Skola ChatBot patches
+      </h1>
+      <p class="text-[15px] sm:text-[16px] text-gray-500 dark:text-gray-400 mt-1">
+        Tutte le novità, note di rilascio e aggiornamenti ufficiali di Skola ChatBot (chatbot.skola-app.org).
+      </p>
+    </div>
+
+    <!-- Patches List -->
+    <div class="space-y-6">
+
+      <!-- PATCH 0 (GNU GPL v3) -->
+      <article class="patch-card p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-gradient-to-r from-red-600 to-orange-500 text-white">
+              Nuova Base · GNU GPL v3
+            </span>
+            <span class="text-[13px] text-gray-500 dark:text-gray-400 font-medium">8 Dicembre 2026</span>
+          </div>
+        </div>
+
+        <h2 class="text-[20px] sm:text-[23px] font-bold text-black dark:text-white mb-3">
+          Skola ChatBot e subdominio chatbot.skola-app.org
+        </h2>
+
+        <div class="space-y-2.5 text-[14px] sm:text-[14.5px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          <p>
+            <strong>Skola ChatBot</strong> è online su <code>chatbot.skola-app.org</code>, sotto licenza <strong>GNU GPL v3</strong>:
+          </p>
+          <ul class="list-disc list-inside space-y-1.5 pl-1">
+            <li><strong>Streaming fluido &amp; Multi-Modello sempre funzionante</strong>: include sei nuovi profili Pollinations ottimizzati per il coding: <em>Skola Fast 3B</em>, <em>Skola Pylaq 7B</em>, <em>Skola Violet 59B</em>, <em>Skola Mique 110</em>, <em>Skola Ryal 120B</em> e <em>Skola Zyalk 159B</em>.</li>
+            <li><strong>Switch rapido Tema Scuro / Chiaro / Sistema</strong>: Nuovo pulsante nell'intestazione della chat e selettore completo nelle Impostazioni.</li>
+            <li><strong>Memoria persistente, allegati &amp; generazione file</strong>: Salvataggio locale immediato di chat e ricordi, pannello Media/File, esportazione in <code>.txt</code>, <code>.md</code>, <code>.pdf</code> e <code>.docx</code>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PATCH 1 -->
+      <article class="patch-card p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#e62020] text-white">
+              Storico · v27.2
+            </span>
+            <span class="text-[13px] text-gray-500 dark:text-gray-400 font-medium">30 Ottobre 2026</span>
+          </div>
+        </div>
+
+        <h2 class="text-[20px] sm:text-[23px] font-bold text-black dark:text-white mb-3">
+          Fix invio messaggi, Tasto '+' per i file e Nuova Chat nella barra laterale
+        </h2>
+
+        <div class="space-y-2.5 text-[14px] sm:text-[14.5px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          <p>
+            Questa patch risolve problemi critici segnalati nell'invio dei messaggi e rifinisce la barra degli strumenti per un utilizzo fluido e immediato:
+          </p>
+          <ul class="list-disc list-inside space-y-1.5 pl-1">
+            <li><strong>Invio da tastiera (Enter) e clic</strong>: Risolto il blocco che impediva l'invio del messaggio. Ora premendo <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 text-[12px] font-mono">Enter</kbd> (o cliccando sul tasto rosso) il messaggio parte all'istante sia su PC che su Mobile.</li>
+            <li><strong>Tasto '+' per i file nella barra messaggio</strong>: Il pulsante <kbd class="px-1.5 py-0.5 rounded bg-black/10 dark:bg-white/10 text-[12px] font-mono">+</kbd> all'interno della barra di input è configurato su tutte le versioni per allegare file, immagini e documenti (<kbd>fileInput</kbd>).</li>
+            <li><strong>Tasto Nuova Chat nella barra laterale</strong>: Spostato direttamente nella barra (sidebar su PC e drawer su mobile), eliminando pulsanti disordinati o flottanti in mezzo alla pagina.</li>
+            <li><strong>Contenitore anteprima file</strong>: Aggiunta la visualizzazione immediata dei file selezionati con la possibilità di rimuoverli con un click prima dell'invio.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PATCH 2 -->
+      <article class="patch-card p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white">
+              Interfaccia · v27.0
+            </span>
+            <span class="text-[13px] text-gray-500 dark:text-gray-400 font-medium">Ottobre 2026</span>
+          </div>
+        </div>
+
+        <h2 class="text-[20px] sm:text-[23px] font-bold text-black dark:text-white mb-3">
+          Nuovo Design Completo Web PC & Mobile Smartphone
+        </h2>
+
+        <div class="space-y-2.5 text-[14px] sm:text-[14.5px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          <p>
+            Riprogettazione completa della grafica per PC, Tablet e Smartphone:
+          </p>
+          <ul class="list-disc list-inside space-y-1.5 pl-1">
+            <li><strong>Web PC & Tablet</strong>: Sidebar arrotondata con pillola centrale <em>"Search chats"</em>, card delle conversazioni con cestino 🗑️ per eliminazione diretta, e pillola profilo utente con menu a fumetto puntato sui tre puntini.</li>
+            <li><strong>Mobile Smartphone</strong>: Header con tre puntini verticali ⋮, logo circolare, schermata minimale <em>"How can i help you?"</em> e menu a scorrimento laterale.</li>
+            <li><strong>Colori Dark & Light Mode</strong>: Nero profondo (<code class="text-[12px] font-mono">#000000</code>) in dark mode e bianco puro (<code class="text-[12px] font-mono">#ffffff</code>) in light mode, con elementi interattivi in antracite (<code class="text-[12px] font-mono">#292929</code>).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PATCH 3 -->
+      <article class="patch-card p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-600 text-white">
+              Modelli AI 27
+            </span>
+            <span class="text-[13px] text-gray-500 dark:text-gray-400 font-medium">Ottobre 2026</span>
+          </div>
+        </div>
+
+        <h2 class="text-[20px] sm:text-[23px] font-bold text-black dark:text-white mb-3">
+          Rilascio Modelli T-Ai 27 & T-Space 26 "Going out"
+        </h2>
+
+        <div class="space-y-2.5 text-[14px] sm:text-[14.5px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          <ul class="list-disc list-inside space-y-1.5 pl-1">
+            <li><strong>T-Fast AI 27 [Nuovo]</strong>: Modello di nuova generazione ad altissima velocità di elaborazione per risposte rapide.</li>
+            <li><strong>T-Space AI 27 [Nuovo]</strong>: Modello potenziato per ragionamento logico, programmazione e analisi avanzata.</li>
+            <li><strong>T-Work AI 27 [Nuovo]</strong>: Modello specializzato per lavoro d'ufficio, testi professionali e produttività.</li>
+            <li><strong>T-Space AI 26 [Going out]</strong>: Messo ufficialmente in fase di dismissione programmata per fare spazio alla serie 27.</li>
+            <li><strong>Rimozione etichetta Beta</strong>: Tutti i modelli stabili sono stati liberati dal badge beta per riflettere lo stato finale di produzione.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PATCH 4 -->
+      <article class="patch-card p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white">
+              Desktop & CLI
+            </span>
+            <span class="text-[13px] text-gray-500 dark:text-gray-400 font-medium">Ottobre 2026</span>
+          </div>
+        </div>
+
+        <h2 class="text-[20px] sm:text-[23px] font-bold text-black dark:text-white mb-3">
+          Skola Qyal: CLI Rust per Linux, macOS e Windows
+        </h2>
+
+        <div class="space-y-2.5 text-[14px] sm:text-[14.5px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          <ul class="list-disc list-inside space-y-1.5 pl-1">
+            <li><strong>CLI scritta in Rust</strong>: un solo progetto sorgente per Linux, macOS e Windows, compilabile con Cargo.</li>
+            <li><strong>Comandi da terminale</strong>: chat di coding, lettura e modifica assistita dei file, elenco cartelle ed esecuzione comandi con conferma esplicita.</li>
+            <li><strong>Connessione configurabile</strong>: usa una chiave Pollinations tramite variabile d'ambiente e consente di scegliere endpoint e modello compatibili.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- PATCH 5 -->
+      <article class="patch-card p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-600 text-white">
+              Core Engine
+            </span>
+            <span class="text-[13px] text-gray-500 dark:text-gray-400 font-medium">Ottobre 2026</span>
+          </div>
+        </div>
+
+        <h2 class="text-[20px] sm:text-[23px] font-bold text-black dark:text-white mb-3">
+          Sanificazione Output AI & Watermark Ufficiale
+        </h2>
+
+        <div class="space-y-2.5 text-[14px] sm:text-[14.5px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          <ul class="list-disc list-inside space-y-1.5 pl-1">
+            <li><strong>Eliminazione blocchi JSON/Tool Calls</strong>: Risolto il caso in cui il provider AI restituiva stringhe JSON con <code>tool_calls</code> o blocchi di <code>reasoning</code>; ora il testo viene sanificato ed esposto in linguaggio naturale in italiano.</li>
+            <li><strong>Watermark -Made by T-Ai</strong>: Aggiunta della firma ufficiale automatica durante la copia delle risposte dell'assistente.</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Simple Footer -->
+    <div class="mt-12 pt-6 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[12px] text-gray-500 dark:text-gray-400">
+      <span>© 2026 Skola ChatBot · chatbot.skola-app.org (GNU GPL v3)</span>
+      <a href="app/" class="hover:underline text-black dark:text-white font-medium">Torna alla Chat →</a>
+    </div>
+
+  </main>
+
+  <!-- Script for Theme Toggle -->
+  <script>
+    function applySavedTheme() {
+      const nyraTheme = localStorage.getItem('nyra_theme');
+      let isDark = true;
+      if (nyraTheme === 'light') isDark = false;
+      else if (nyraTheme === 'dark') isDark = true;
+      else if (nyraTheme === 'system') isDark = !window.matchMedia('(prefers-color-scheme: light)').matches;
+      else if ('tai-dark' in localStorage) isDark = localStorage.getItem('tai-dark') === 'true';
+      document.documentElement.classList.toggle('dark', isDark);
+    }
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem('tai-dark', isDark);
+      localStorage.setItem('nyra_theme', isDark ? 'dark' : 'light');
+    }
+    applySavedTheme();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

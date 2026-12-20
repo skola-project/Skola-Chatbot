@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Impostazioni — Skola ChatBot</title>
+
+ <link rel="icon" href="icon.png?v=3" type="image/png">
+ <link rel="apple-touch-icon" href="icon.png?v=3">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-title" content="Skola ChatBot">
+ <script>
+  (() => {
+    const saved = localStorage.getItem('nyra_theme') || localStorage.getItem('tai-theme');
+    const legacy = localStorage.getItem('tai-dark');
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const theme = saved === 'light' || saved === 'dark' ? saved : saved === 'system' ? systemTheme : legacy !== null ? (legacy === 'true' ? 'dark' : 'light') : systemTheme;
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  })();
+ </script>
+
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script>tailwind.config = { darkMode: 'class' }</script>
+ <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="site-theme.css?v=2">
+ <style>
+  * { font-family: 'Ubuntu', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { min-height: 100dvh; }
+  main { height: auto !important; min-height: calc(100dvh - 68px); overflow: visible !important; }
+  .setting-card {
+   background-color: var(--skola-card) !important;
+   color: var(--skola-text) !important;
+   border-color: var(--skola-card-border) !important;
+   border-radius: 22px !important;
+   box-shadow: 0 16px 48px rgba(0,0,0,.12) !important;
+   transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .setting-card h2, .setting-card h3, .setting-card h4, .setting-card label { color: var(--skola-text) !important; }
+  .setting-card p { color: var(--skola-muted) !important; }
+  .setting-card input, .setting-card select, .setting-card textarea {
+   background-color: var(--settings-control-bg) !important;
+   color: var(--skola-text) !important;
+   border-color: var(--skola-card-border) !important;
+  }
+  .setting-card input::placeholder, .setting-card textarea::placeholder { color: var(--skola-muted) !important; opacity: .8; }
+  .setting-card .bg-white { background-color: var(--settings-subcard-bg) !important; border-color: var(--skola-card-border) !important; }
+  html.dark, html[data-theme="dark"] { --settings-control-bg: #151112; --settings-subcard-bg: #100d0e; }
+  html:not(.dark):not([data-theme="dark"]), html[data-theme="light"] { --settings-control-bg: #fff; --settings-subcard-bg: #fff; }
+  header { background-color: var(--skola-header) !important; border-color: var(--skola-card-border) !important; }
+  header h1, header span { color: var(--skola-text) !important; }
+  header p { color: var(--skola-muted) !important; }
+  .toggle-btn { background-color: #9ca3af; transition: background-color .22s ease; }
+  .toggle-active { background-color: var(--skola-accent) !important; }
+  .toggle-knob { transform: translateX(0); transition: transform .22s cubic-bezier(.16,1,.3,1); background-color: #fff !important; }
+  .toggle-active .toggle-knob { transform: translateX(24px); }
+  .fade-in { animation: fadeIn .3s ease-out both; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  select option { background: var(--settings-control-bg); color: var(--skola-text); }
+  html.a11y-font-large { font-size: 115% !important; }
+  html.a11y-font-xlarge { font-size: 130% !important; }
+  html.a11y-font-xxlarge { font-size: 145% !important; }
+  html.a11y-high-contrast { filter: contrast(125%); }
+  html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+  html.a11y-focus-ring *:focus-visible { outline: 3px solid var(--skola-accent) !important; outline-offset: 2px !important; }
+  html.a11y-line-height * { line-height: 1.8 !important; }
+  html.a11y-dyslexic-font * { font-family: 'Comic Sans MS', 'Chalkboard SE', 'OpenDyslexic', sans-serif !important; }
+  html.a11y-monochrome { filter: grayscale(100%) !important; }
+  @media (max-width: 640px) {
+   main > div { padding-left: 14px !important; padding-right: 14px !important; }
+   .setting-card { padding: 18px !important; }
+   #saveBtn, #saveAndExitBtn { flex: 1 1 150px; justify-content: center; }
+  }
+ </style>
+ <link rel="stylesheet" href="ubuntu-font.css">
+</head>
+<body class="min-h-screen bg-white dark:bg-[#131314] text-[#1f1f1f] dark:text-[#e3e3e3] antialiased">
+
+ <!-- Header -->
+ <header class="sticky top-0 z-20 bg-white/90 dark:bg-[#131314]/90 backdrop-blur-xl border-b border-[#e5e7eb] dark:border-[#282a2c]">
+  <div class="flex items-center justify-between px-4 py-3 max-w-[800px] mx-auto w-full">
+   <div class="flex items-center gap-3">
+    <a href="install.html" class="p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition" aria-label="Torna ai download Qyal">
+     <i data-lucide="arrow-left" class="w-5 h-5"></i>
+    </a>
+    <div class="flex items-center gap-2.5">
+     <div class="w-9 h-9 rounded-2xl gemini-gradient-bg flex items-center justify-center text-white shadow-md">
+      <i data-lucide="settings" class="w-4.5 h-4.5"></i>
+     </div>
+     <div>
+      <h1 class="text-[17px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Impostazioni</h1>
+      <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6] -mt-0.5">Personalizza Skola ChatBot</p>
+     </div>
+    </div>
+   </div>
+   <button type="button" onclick="toggleDarkMode()" class="p-2.5 hover:bg-[#f0f4f9] dark:hover:bg-[#1e1f20] rounded-full transition" title="Tema" aria-label="Cambia tema" aria-pressed="false">
+    <i data-lucide="moon" class="w-5 h-5" id="darkModeIcon"></i>
+   </button>
+  </div>
+ </header>
+
+ <!-- Main Content -->
+ <main class="overflow-y-auto pb-12" style="height: calc(100vh - 60px);">
+  <div class="max-w-[800px] mx-auto px-4 py-6 space-y-5">
+   
+   <!-- Profile Section -->
+   <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-5 fade-in">
+    <div class="flex items-center justify-between">
+     <div class="flex items-center gap-2 mb-1">
+      <i data-lucide="user" class="w-4 h-4 text-[#a855f7]"></i>
+      <h2 class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Profilo</h2>
+     </div>
+     <span class="text-[11px] font-semibold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2.5 py-0.5 rounded-full">User Icon</span>
+    </div>
+
+    <!-- User PFP Avatar Card -->
+    <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]">
+     <img src="icon-pfp.png" class="w-12 h-12 rounded-full object-cover border-2 border-purple-500/30 shrink-0 shadow-sm" alt="Icona User">
+     <div class="min-w-0">
+      <p class="text-[14px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3] truncate" id="userPfpNameDisplay">User</p>
+      <p class="text-[11.5px] text-[#5f6368] dark:text-[#9aa0a6]">Icona profilo utente (icon-pfp.png)</p>
+     </div>
+    </div>
+
+    <div>
+     <label class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">Come ti chiami</label>
+     <input id="nameInput" type="text" placeholder="Il tuo nome" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-purple-500/30 transition">
+    </div>
+
+        <div>
+      <label class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">Modalità di rapporto con Skola ChatBot</label>
+      <select id="personaSelect" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-purple-500/30 transition appearance-none cursor-pointer">
+       <option value="amichevole">Amichevole (Caloroso, informale ed empatico)</option>
+       <option value="professionale">Professionale (Formale, chiaro e rigoroso)</option>
+       <option value="storiella">Storiella / Creativo (Narrativo, ricco di metafore ed esempi)</option>
+       <option value="sintetico">Sintetico (Diretto al punto, risposte brevi)</option>
+       <option value="tutor">Tutor Didattico (Paziente, spiega passo dopo passo)</option>
+       <option value="custom">Personalizzato (Usa le istruzioni sottostanti)</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">Istruzioni personalizzate (i tuoi gusti personali)</label>
+      <textarea id="customPromptInput" rows="2" placeholder="Es: Rispondi spiegando sempre i concetti con esempi pratici, usa un tono simpatico e mantieni le spiegazioni semplici..." class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-purple-500/30 transition resize-none"></textarea>
+      <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6] mt-1">Queste istruzioni verranno incluse in ogni conversazione con Skola ChatBot.</p>
+    </div>
+   </div>
+
+   <!-- Language Section -->
+   <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-5 fade-in" style="animation-delay: 0.05s">
+    <div class="flex items-center gap-2 mb-1">
+     <i data-lucide="globe" class="w-4 h-4 text-[#3b82f6]"></i>
+     <h2 class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Lingua</h2>
+    </div>
+
+    <div>
+     <label class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">Lingua dell'interfaccia</label>
+     <select id="languageSelect" onchange="onLanguageChange()" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-purple-500/30 transition appearance-none cursor-pointer">
+      <option value="it"> Italiano (Italian)</option>
+      <option value="en"> English (US)</option>
+      <option value="en-gb"> English (UK)</option>
+      <option value="fr"> Français (French)</option>
+      <option value="es"> Español (Spanish)</option>
+      <option value="de"> Deutsch (German)</option>
+      <option value="ru"> Русский (Russian)</option>
+      <option value="ja"> 日本語 (Japanese)</option>
+      <option value="nl"> Nederlands (Dutch)</option>
+      <option value="ko"> 한국어 (Korean)</option>
+      <option value="el"> Ελληνικά (Greek)</option>
+      <option value="mt"> Malti (Maltese)</option>
+     </select>
+    </div>
+
+    <div class="pt-1">
+     <p class="text-[12px] font-semibold text-[#5f6368] dark:text-[#9aa0a6] uppercase tracking-wider mb-3">Lingue supportate</p>
+     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+      <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]">
+       <span class="text-[18px]"></span>
+       <div>
+        <p class="text-[13px] font-medium leading-tight">Italiano</p>
+        <p class="text-[10px] text-[#5f6368] dark:text-[#9aa0a6]">Italia</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]">
+       <span class="text-[18px]"></span>
+       <div>
+        <p class="text-[13px] font-medium leading-tight">English</p>
+        <p class="text-[10px] text-[#5f6368] dark:text-[#9aa0a6]">US</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]">
+       <span class="text-[18px]"></span>
+       <div>
+        <p class="text-[13px] font-medium leading-tight">Français</p>
+        <p class="text-[10px] text-[#5f6368] dark:text-[#9aa0a6]">France</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]">
+       <span class="text-[18px]"></span>
+       <div>
+        <p class="text-[13px] font-medium leading-tight">Español</p>
+        <p class="text-[10px] text-[#5f6368] dark:text-[#9aa0a6]">España</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]">
+       <span class="text-[18px]"></span>
+       <div>
+        <p class="text-[13px] font-medium leading-tight">Deutsch</p>
+        <p class="text-[10px] text-[#5f6368] dark:text-[#9aa0a6]">Deutschland</p>
+       </div>
+      </div>
+      <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]">
+       <span class="text-[18px]"></span>
+       <div>
+        <p class="text-[13px] font-medium leading-tight">Русский</p>
+        <p class="text-[10px] text-[#5f6368] dark:text-[#9aa0a6]">Россия</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- Appearance Section -->
+   <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-4 fade-in" style="animation-delay: 0.1s">
+    <div class="flex items-center gap-2 mb-1">
+     <i data-lucide="palette" class="w-4 h-4 text-[#f59e0b]"></i>
+     <h2 id="appearanceTitle" class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Aspetto</h2>
+    </div>
+    
+    <div class="flex items-center justify-between py-1">
+     <div>
+      <p id="darkModeLabel" class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Tema scuro</p>
+      <p id="darkModeSub" class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Attiva la modalità scura</p>
+     </div>
+     <button type="button" role="switch" aria-checked="false" onclick="toggleDarkModeSetting()" id="darkModeToggle" class="toggle-btn w-[52px] h-[28px] rounded-full relative transition-all duration-300 cursor-pointer shrink-0">
+      <div id="darkModeToggleKnob" class="toggle-knob w-[22px] h-[22px] rounded-full bg-white shadow-md absolute top-[3px] left-[3px] transition-transform duration-300"></div>
+     </button>
+    </div>
+
+    <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+    <div class="flex items-center justify-between py-1">
+     <div>
+      <p id="compactSidebarLabel" class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Barra laterale compatta</p>
+      <p id="compactSidebarSub" class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Riduci la larghezza della sidebar</p>
+     </div>
+     <button type="button" role="switch" aria-checked="false" onclick="toggleCompactSidebar()" id="compactSidebarToggle" class="toggle-btn w-[52px] h-[28px] rounded-full relative transition-all duration-300 cursor-pointer shrink-0">
+      <div id="compactSidebarToggleKnob" class="toggle-knob w-[22px] h-[22px] rounded-full bg-white shadow-md absolute top-[3px] left-[3px] transition-transform duration-300"></div>
+     </button>
+    </div>
+   </div>
+
+   <!-- Button Mostra di più sotto Aspetto -->
+    
+
+    <!-- Hidden More Settings Container (Modello Predefinito, Chiavi API, Accessibilità) -->
+    
+<!-- Model Section -->
+   <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-5 fade-in" style="animation-delay: 0.15s">
+    <div class="flex items-center gap-2 mb-1">
+     <i data-lucide="cpu" class="w-4 h-4 text-[#10b981]"></i>
+     <h2 id="modelTitle" class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Modello AI</h2>
+    </div>
+    <div>
+     <label id="defaultModelLabel" class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">Modello predefinito</label>
+     <select id="defaultModelSelect" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-purple-500/30 transition appearance-none cursor-pointer">
+      <optgroup label="Modelli generali">
+       <option value="openai/gpt-5-nano" data-model-name="GPT-5 Nano">GPT-5 Nano</option>
+       <option value="gpt-6-luna" data-model-name="GPT 6 Luna">GPT 6 Luna</option>
+       <option value="gemna-4-e4b" data-model-name="Gemna 4 E4B">Gemna 4 E4B</option>
+       <option value="qwen-14b" data-model-name="Qwen 14B">Qwen 14B</option>
+       <option value="qwen-7b" data-model-name="Qwen 7B">Qwen 7B</option>
+       <option value="gemini-4-hydrogen" data-model-name="Gemini 4 Hydrogen">Gemini 4 Hydrogen</option>
+       <option value="pollinations" data-model-name="Pollinations">Pollinations</option>
+       <option value="grok-4.7" data-model-name="Grok 4.7">Grok 4.7</option>
+      </optgroup>
+      <optgroup label="Skola Coding · Pollinations">
+       <option value="skola-fast-3b" data-model-name="Skola Fast 3B">Skola Fast 3B</option>
+       <option value="skola-pylaq-7b" data-model-name="Skola Pylaq 7B">Skola Pylaq 7B</option>
+       <option value="skola-violet-59b" data-model-name="Skola Violet 59B">Skola Violet 59B</option>
+       <option value="skola-mique-110" data-model-name="Skola Mique 110">Skola Mique 110</option>
+       <option value="skola-ryal-120b" data-model-name="Skola Ryal 120B">Skola Ryal 120B</option>
+       <option value="skola-zyalk-159b" data-model-name="Skola Zyalk 159B">Skola Zyalk 159B</option>
+      </optgroup>
+     </select>
+     <p id="modelHint" class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6] mt-1.5 leading-relaxed">La selezione aggiorna il modello predefinito della chat. I numeri nei nomi Skola sono etichette dei profili.</p>
+    </div>
+    <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+     <div class="p-4 rounded-2xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]"><p class="text-[13px] font-bold">Skola Fast 3B</p><p class="text-[11px] leading-relaxed">Qwen3 Coder · coding rapido via Pollinations.</p></div>
+     <div class="p-4 rounded-2xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]"><p class="text-[13px] font-bold">Skola Pylaq 7B</p><p class="text-[11px] leading-relaxed">GPT-5.3 Codex · implementazione e ragionamento sul codice.</p></div>
+     <div class="p-4 rounded-2xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]"><p class="text-[13px] font-bold">Skola Violet 59B</p><p class="text-[11px] leading-relaxed">Qwen3 Coder Next · coding avanzato via Pollinations.</p></div>
+     <div class="p-4 rounded-2xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]"><p class="text-[13px] font-bold">Skola Mique 110</p><p class="text-[11px] leading-relaxed">Kimi K2.7 Code · programmazione e debugging.</p></div>
+     <div class="p-4 rounded-2xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]"><p class="text-[13px] font-bold">Skola Ryal 120B</p><p class="text-[11px] leading-relaxed">DeepSeek V4 Pro · analisi e sviluppo software.</p></div>
+     <div class="p-4 rounded-2xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]"><p class="text-[13px] font-bold">Skola Zyalk 159B</p><p class="text-[11px] leading-relaxed">Qwen3.8 Max · coding su richieste complesse.</p></div>
+    </div>
+   </div>
+
+      <!-- Google Search API Section (T-Search) -->
+    <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-4 fade-in" style="animation-delay: 0.18s">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+       <i data-lucide="search" class="w-4 h-4 text-blue-500"></i>
+       <h2 class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Ricerca Web (Google)</h2>
+      </div>
+      <span class="text-[10px] bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold px-2 py-0.5 rounded-full">T-Search</span>
+     </div>
+
+     <div class="p-3.5 rounded-2xl bg-blue-50/70 dark:bg-blue-900/20 border border-blue-200/80 dark:border-blue-800 text-[12px] text-[#1f1f1f] dark:text-blue-200 leading-relaxed">
+      <strong>Come funziona:</strong> Quando attivi "T-Search" nella chat, Skola ChatBot cerca su Google in tempo reale e usa i risultati per darti risposte aggiornate. Servono una Google API Key e un Search Engine ID (CX). Le chiavi sono salvate solo nel tuo browser.
+     </div>
+
+     <div class="space-y-3.5">
+      <div>
+       <label class="text-[12.5px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1">Google Custom Search API Key</label>
+       <div class="relative">
+         <input type="password" id="googleSearchKey" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[13px] outline-none focus:ring-2 focus:ring-blue-500/30 transition pr-10">
+         <button type="button" onclick="togglePassVisibility('googleSearchKey', 'eyeGoogleKey')" class="absolute right-3 top-2.5 text-[#5f6368] dark:text-[#9aa0a6]">
+           <i data-lucide="eye" id="eyeGoogleKey" class="w-4 h-4"></i>
+         </button>
+       </div>
+      </div>
+      <div>
+       <label class="text-[12.5px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1">Search Engine ID (CX)</label>
+       <div class="relative">
+         <input type="password" id="googleSearchCx" placeholder="a1b2c3d4e5f..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[13px] outline-none focus:ring-2 focus:ring-blue-500/30 transition pr-10">
+         <button type="button" onclick="togglePassVisibility('googleSearchCx', 'eyeGoogleCx')" class="absolute right-3 top-2.5 text-[#5f6368] dark:text-[#9aa0a6]">
+           <i data-lucide="eye" id="eyeGoogleCx" class="w-4 h-4"></i>
+         </button>
+       </div>
+      </div>
+     </div>
+
+     <details class="group">
+      <summary class="cursor-pointer text-[12px] font-semibold text-blue-600 dark:text-blue-400 flex items-center gap-1.5 hover:underline">
+       <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+       Come ottenere le chiavi (Tutorial)
+      </summary>
+      <div class="mt-3 p-3.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[12px] text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed space-y-2">
+       <p><strong>1. Google API Key:</strong></p>
+       <ol class="list-decimal list-inside space-y-1 pl-2">
+        <li>Vai su <a href="https://console.cloud.google.com/apis/credentials" target="_blank" class="text-blue-500 underline">Google Cloud Console &rarr; Credenziali</a></li>
+        <li>Crea un nuovo progetto (o usane uno esistente)</li>
+        <li>Clicca "Crea credenziali" &rarr; "Chiave API"</li>
+        <li>Copia la chiave e incollala qui sopra</li>
+        <li>Vai su <a href="https://console.cloud.google.com/apis/library/customsearch.googleapis.com" target="_blank" class="text-blue-500 underline">API Library</a> e abilita "Custom Search API"</li>
+       </ol>
+       <p class="pt-1"><strong>2. Search Engine ID (CX):</strong></p>
+       <ol class="list-decimal list-inside space-y-1 pl-2">
+        <li>Vai su <a href="https://programmablesearchengine.google.com/controlpanel/all" target="_blank" class="text-blue-500 underline">Programmable Search Engine</a></li>
+        <li>Clicca "Aggiungi" per creare un nuovo motore</li>
+        <li>In "Siti da cercare" seleziona "Cerca in tutto il Web"</li>
+        <li>Dai un nome (es. "Skola ChatBot Search") e clicca "Crea"</li>
+        <li>Copia il "Search Engine ID" e incollalo qui sopra</li>
+       </ol>
+       <p class="pt-1 text-[11px] opacity-70">Gratis fino a 100 ricerche/giorno. Le chiavi restano solo nel tuo browser.</p>
+      </div>
+     </details>
+    </div>
+
+    <!-- Accessibility Section -->
+    <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-4 fade-in" style="animation-delay: 0.19s">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+       <i data-lucide="accessibility" class="w-4 h-4 text-emerald-500"></i>
+       <h2 class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Accessibilità</h2>
+      </div>
+      <span class="text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold px-2 py-0.5 rounded-full">A11y</span>
+     </div>
+
+     <div class="space-y-4">
+      <div>
+       <label class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">Dimensione del testo</label>
+       <select id="fontSizeSelect" onchange="changeFontSize(this.value)" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-black/30 dark:focus:ring-white/30 transition appearance-none cursor-pointer">
+        <option value="normal">Normale (Standard)</option>
+        <option value="large">Grande (+15%)</option>
+        <option value="xlarge">Molto Grande (+30%)</option>
+        <option value="xxlarge">Enorme (+45%)</option>
+       </select>
+      </div>
+
+      <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+      <div class="flex items-center justify-between py-1">
+       <div>
+        <p class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Contrasto Elevato</p>
+        <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Aumenta la nitidezza dei bordi e del testo</p>
+       </div>
+       <button type="button" onclick="toggleHighContrast()" id="highContrastToggle" class="toggle-btn w-[52px] h-[28px] rounded-full  relative transition-all duration-300 cursor-pointer shrink-0">
+        <div id="highContrastKnob" class="toggle-knob w-[22px] h-[22px] rounded-full bg-white shadow-md absolute top-[3px] left-[3px] transition-transform duration-300"></div>
+       </button>
+      </div>
+
+      <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+      <div class="flex items-center justify-between py-1">
+       <div>
+        <p class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Riduzione Animazioni</p>
+        <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Disabilita transizioni ed effetti di movimento</p>
+       </div>
+       <button type="button" onclick="toggleReducedMotion()" id="reducedMotionToggle" class="toggle-btn w-[52px] h-[28px] rounded-full  relative transition-all duration-300 cursor-pointer shrink-0">
+        <div id="reducedMotionKnob" class="toggle-knob w-[22px] h-[22px] rounded-full bg-white shadow-md absolute top-[3px] left-[3px] transition-transform duration-300"></div>
+       </button>
+      </div>
+
+      <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+      <div class="flex items-center justify-between py-1">
+       <div>
+        <p class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Indicatore Focus Evidenziato</p>
+        <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Bordo ad alta visibilità per navigazione con tastiera</p>
+       </div>
+       <button type="button" onclick="toggleFocusRing()" id="focusRingToggle" class="toggle-btn w-[52px] h-[28px] rounded-full  relative transition-all duration-300 cursor-pointer shrink-0">
+        <div id="focusRingKnob" class="toggle-knob w-[22px] h-[22px] rounded-full bg-white shadow-md absolute top-[3px] left-[3px] transition-transform duration-300"></div>
+       </button>
+      </div>
+
+      <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+      <div class="flex items-center justify-between py-1">
+       <div>
+        <p class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Spaziatura Righe Maggiorata</p>
+        <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Aumenta l'interlinea per una lettura più agevole</p>
+       </div>
+       <button type="button" onclick="toggleLineHeight()" id="lineHeightToggle" class="toggle-btn w-[52px] h-[28px] rounded-full  relative transition-all duration-300 cursor-pointer shrink-0">
+        <div id="lineHeightKnob" class="toggle-knob w-[22px] h-[22px] rounded-full bg-white shadow-md absolute top-[3px] left-[3px] transition-transform duration-300"></div>
+       </button>
+      </div>
+
+      <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+      <div class="flex items-center justify-between py-1">
+       <div>
+        <p class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Font ad Alta Leggibilità (Dislessia)</p>
+        <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Applica un tipo di carattere ottimizzato per la dislessia</p>
+       </div>
+       <button type="button" onclick="toggleDyslexicFont()" id="dyslexicFontToggle" class="toggle-btn w-[52px] h-[28px] rounded-full  relative transition-all duration-300 cursor-pointer shrink-0">
+        <div id="dyslexicFontKnob" class="toggle-knob w-[22px] h-[22px] rounded-full bg-white shadow-md absolute top-[3px] left-[3px] transition-transform duration-300"></div>
+       </button>
+      </div>
+
+      <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+      <div class="flex items-center justify-between py-1">
+       <div>
+        <p class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Modalità Monocromatica</p>
+        <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Converti l'intera app in scala di grigi pura</p>
+       </div>
+       <button type="button" onclick="toggleMonochrome()" id="monochromeToggle" class="toggle-btn w-[52px] h-[28px] rounded-full  relative transition-all duration-300 cursor-pointer shrink-0">
+        <div id="monochromeKnob" class="toggle-knob w-[22px] h-[22px] rounded-full bg-white shadow-md absolute top-[3px] left-[3px] transition-transform duration-300"></div>
+       </button>
+      </div>
+     </div>
+    </div>
+
+    <!-- Account Section -->
+   <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-4 fade-in" style="animation-delay: 0.2s">
+    <div class="flex items-center justify-between">
+     <div class="flex items-center gap-2">
+      <i data-lucide="user" class="w-4 h-4 text-[#3b82f6]"></i>
+      <h2 class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Account</h2>
+     </div>
+     <div id="accountPlanBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase bg-blue-500/10 text-blue-500">
+      Account Standard
+     </div>
+    </div>
+    
+    <div class="space-y-3">
+     <div>
+      <label class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">Email</label>
+      <input type="email" id="accountEmail" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-purple-500/30 transition">
+     </div>
+     <div>
+      <label class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">Nuova Password (lascia vuoto per non cambiare)</label>
+      <input type="password" id="accountPassword" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-purple-500/30 transition">
+     </div>
+     <div>
+      <label class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3] block mb-1.5">PIN (lascia vuoto per rimuovere, max 6 numeri)</label>
+      <input type="text" id="accountPin" maxlength="6" pattern="[0-9]*" class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[14px] outline-none focus:ring-2 focus:ring-purple-500/30 transition">
+      <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6] mt-1">Il PIN è opzionale. Se lasciato vuoto, verrà rimosso.</p>
+     </div>
+
+     <!-- Session & Account Actions -->
+     <div class="pt-3 border-t border-[#e5e7eb] dark:border-[#282a2c] space-y-2.5">
+      <p class="text-[12px] font-bold text-[#5f6368] dark:text-[#9aa0a6] uppercase tracking-wider">Gestione Accesso & Dispositivi</p>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+       <!-- Log Off (Disconnetti questo dispositivo) -->
+       <button type="button" onclick="logOffCurrent()" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-[#131314] hover:bg-black/5 dark:hover:bg-white/5 border border-[#e5e7eb] dark:border-[#282a2c] text-[#1f1f1f] dark:text-[#e3e3e3] font-semibold text-[13px] transition flex items-center justify-center gap-2">
+        <i data-lucide="log-out" class="w-4 h-4 text-amber-500"></i> Disconnetti (Log Off)
+       </button>
+
+       <!-- Log All Off (Disconnetti tutti i dispositivi) -->
+       <button type="button" onclick="logAllOff()" class="w-full py-2.5 px-4 rounded-xl bg-white dark:bg-[#131314] hover:bg-black/5 dark:hover:bg-white/5 border border-[#e5e7eb] dark:border-[#282a2c] text-[#1f1f1f] dark:text-[#e3e3e3] font-semibold text-[13px] transition flex items-center justify-center gap-2">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-orange-500"></i> Disconnetti tutti i dispositivi
+       </button>
+      </div>
+
+      <!-- Delete Account -->
+      <button type="button" onclick="deleteUserAccount()" class="w-full py-2.5 px-4 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 font-semibold text-[13px] border border-red-500/20 transition flex items-center justify-center gap-2 mt-2">
+       <i data-lucide="trash-2" class="w-4 h-4"></i> Elimina Account Definitivamente
+      </button>
+     </div>
+    </div>
+   </div>
+
+   <!-- Data Section -->
+   <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-4 fade-in" style="animation-delay: 0.25s">
+    <div class="flex items-center gap-2 mb-1">
+     <i data-lucide="database" class="w-4 h-4 text-[#ef4444]"></i>
+     <h2 id="privacyTitle" class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Dati e Privacy</h2>
+    </div>
+    
+    <div class="flex items-center justify-between py-1">
+     <div>
+      <p id="deleteChatsLabel" class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Elimina tutte le chat</p>
+      <p id="deleteChatsSub" class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Cancella tutta la cronologia delle conversazioni</p>
+     </div>
+     <button onclick="deleteAllChats()" id="deleteChatsBtn" class="px-4 py-2 text-[12px] font-medium rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500/20 border border-red-500/20 transition">
+      Elimina tutto
+     </button>
+    </div>
+
+    <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+    <div class="flex items-center justify-between py-1">
+     <div>
+      <p id="autoSaveIntervalLabel" class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Salvataggio automatico sessione</p>
+      <p id="autoSaveIntervalSub" class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Frequenza di salvataggio snapshot e chat</p>
+     </div>
+     <select id="autoSaveIntervalSelect" class="px-3 py-1.5 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c] text-[13px] font-medium outline-none focus:ring-2 focus:ring-blue-500/30 transition cursor-pointer">
+      <option value="5000">Ogni 5 secondi (Consigliato)</option>
+      <option value="10000">Ogni 10 secondi</option>
+      <option value="30000">Ogni 30 secondi</option>
+      <option value="60000">Ogni 1 minuto</option>
+      <option value="0">Disattivato (Manuale)</option>
+     </select>
+    </div>
+
+    <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+    <div class="flex items-center justify-between py-1">
+     <div>
+      <p id="exportDataLabel" class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Esporta archivio (.JSON)</p>
+      <p id="exportDataSub" class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Scarica tutte le chat e le impostazioni in un file</p>
+     </div>
+     <button type="button" onclick="exportData()" id="exportDataBtn" class="px-4 py-2 text-[12px] font-medium rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 transition flex items-center gap-1.5">
+      <i data-lucide="download" class="w-3.5 h-3.5"></i> Esporta
+     </button>
+    </div>
+
+    <div class="border-t border-[#e5e7eb] dark:border-[#282a2c]"></div>
+
+    <div class="flex items-center justify-between py-1">
+     <div>
+      <p id="importDataLabel" class="text-[13px] font-semibold text-[#1f1f1f] dark:text-[#e3e3e3]">Importa archivio (.JSON)</p>
+      <p id="importDataSub" class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Ripristina conversazioni e dati da un backup</p>
+     </div>
+     <div>
+      <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="handleImportJson(this)">
+      <button type="button" onclick="document.getElementById('importJsonInput').click()" id="importDataBtn" class="px-4 py-2 text-[12px] font-medium rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/20 transition flex items-center gap-1.5">
+       <i data-lucide="upload" class="w-3.5 h-3.5"></i> Importa
+      </button>
+     </div>
+    </div>
+   </div>
+
+   <!-- About Section -->
+   <div class="setting-card bg-[#f8fafc] dark:bg-[#1e1f20] p-5 rounded-[20px] border border-[#e5e7eb] dark:border-[#282a2c] space-y-3 fade-in" style="animation-delay: 0.25s">
+    <div class="flex items-center gap-2 mb-1">
+     <i data-lucide="info" class="w-4 h-4 text-[#6366f1]"></i>
+     <h2 id="aboutTitle" class="text-[15px] font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">Informazioni</h2>
+    </div>
+    
+    <div class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-[#131314] border border-[#e5e7eb] dark:border-[#282a2c]">
+     <img src="icon.png?v=3" class="w-10 h-10 rounded-2xl shadow" alt="Skola ChatBot">
+     <div>
+      <p class="text-[14px] font-bold">Skola ChatBot</p>
+      <p class="text-[11px] text-[#5f6368] dark:text-[#9aa0a6]">Assistente AI Skola · Qyal</p>
+     </div>
+    </div>
+
+    <div class="flex flex-col gap-2 text-[12px]">
+
+
+     <a href="news.html" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">
+      <i data-lucide="newspaper" class="w-4 h-4 text-blue-500"></i>
+      <span id="newsAppLink">Skola ChatBot updates — Patch & Aggiornamenti</span>
+      <i data-lucide="arrow-right" class="w-3 h-3 ml-auto opacity-50"></i>
+     </a>
+     <a href="terms.html" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">
+      <i data-lucide="file-text" class="w-4 h-4 text-purple-500"></i>
+      <span id="termsConditionsLink">Termini e condizioni</span>
+      <i data-lucide="external-link" class="w-3 h-3 ml-auto opacity-50"></i>
+     </a>
+     <a href="privacy.html" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">
+      <i data-lucide="shield" class="w-4 h-4 text-emerald-500"></i>
+      <span>Informativa Privacy</span>
+      <i data-lucide="external-link" class="w-3 h-3 ml-auto opacity-50"></i>
+     </a>
+     <a href="cookies.html" class="flex items-center gap-2 px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition">
+      <i data-lucide="cookie" class="w-4 h-4 text-amber-500"></i>
+      <span>Informativa Cookie & Dati</span>
+      <i data-lucide="external-link" class="w-3 h-3 ml-auto opacity-50"></i>
+     </a>
+    </div>
+   </div>
+
+   <!-- Save Actions Bar -->
+   <div class="flex items-center justify-between gap-3 pt-3 pb-8 flex-wrap">
+    <a href="app/" id="cancelBtn" class="px-4 py-2.5 text-[13px] rounded-full hover:bg-black/5 dark:hover:bg-white/10 font-medium transition flex items-center gap-1.5 text-[#5f6368] dark:text-[#9aa0a6] hover:text-[#1f1f1f] dark:hover:text-white">
+     <i data-lucide="arrow-left" class="w-4 h-4"></i>
+     <span>Torna alla Chat</span>
+    </a>
+    <div class="flex items-center gap-2.5 flex-wrap">
+    <button type="button" onclick="saveSettings(false)" id="saveBtn" class="px-5 py-2.5 text-[13px] rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-sm transition flex items-center gap-2">
+      <i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>
+      <span>Salva modifiche</span>
+     </button>
+     <button type="button" onclick="saveSettings(true)" id="saveAndExitBtn" class="px-6 py-2.5 text-[13px] rounded-full bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-md transition flex items-center gap-2">
+      <i data-lucide="message-square" class="w-4 h-4"></i>
+      <span>Salva e apri Chat</span>
+     </button>
+    </div>
+   </div>
+
+  </div>
+ </main>
+
+ <!-- GitHub Popup Modal -->
+ 
+
+ <!-- Toast -->
+ <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1f1f1f] dark:bg-[#e3e3e3] text-white dark:text-[#1f1f1f] px-5 py-2.5 rounded-2xl shadow-xl z-[1000] text-[13px] font-medium hidden transition-all duration-300 opacity-0 translate-y-2"></div>
+
+ <script>
+
+  let isDark = document.documentElement.dataset.theme === 'dark';
+  let isCompactSidebar = localStorage.getItem('tai-compact-sidebar') === 'true';
+  let userName = localStorage.getItem('tai-name') || 'User';
+  let userLanguage = localStorage.getItem('tai-language') || localStorage.getItem('tai_ui_language') || localStorage.getItem('t-ai-lang') || 'it';
+  let replyStyle = localStorage.getItem('tai-style') || 'tu';
+  function readChatSettings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('ns') || '{}');
+      return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    } catch (err) {
+      return {};
+    }
+  }
+  function persistChatModelPreference(modelId, modelName) {
+    if (!modelId) return;
+    const chatSettings = readChatSettings();
+    chatSettings.modelId = modelId;
+    chatSettings.modelName = modelName || modelId;
+    localStorage.setItem('ns', JSON.stringify(chatSettings));
+    localStorage.setItem('tai-model', modelId);
+  }
+  let defaultModel = (() => {
+    const chatSettings = readChatSettings();
+    return chatSettings.modelId || localStorage.getItem('tai-model') || 'openai/gpt-5-nano';
+  })();
+
+  const settingsTranslations = {
+   en: {
+    settings_title: "Settings",
+    settings_sub: "Customize your Skola ChatBot experience",
+    profile: "Profile",
+    name_label: "What should I call you",
+    style_label: "Response style",
+    language: "Language",
+    lang_ui_label: "Interface language",
+    appearance: "Appearance",
+    dark_theme: "Dark theme",
+    dark_theme_sub: "Enable dark mode",
+    compact_sidebar: "Compact sidebar",
+    compact_sidebar_sub: "Reduce sidebar width",
+    model: "AI Model",
+    default_model: "Default model",
+    data_privacy: "Data & Privacy",
+    delete_chats: "Delete all chats",
+    delete_chats_sub: "Clear all conversation history",
+    delete_btn: "Delete all",
+    export_data: "Export data",
+    export_data_sub: "Download all chats as JSON",
+    export_btn: "Export",
+    about: "About",
+    cancel: "Cancel",
+    save: "Save settings",
+    toast_saved: "Settings saved!"
+   },
+   it: {
+    settings_title: "Impostazioni",
+    settings_sub: "Personalizza Skola ChatBot",
+    profile: "Profilo",
+    name_label: "Come ti chiami",
+    style_label: "Stile di risposta",
+    language: "Lingua",
+    lang_ui_label: "Lingua dell'interfaccia",
+    appearance: "Aspetto",
+    dark_theme: "Tema scuro",
+    dark_theme_sub: "Attiva la modalità scura",
+    compact_sidebar: "Barra laterale compatta",
+    compact_sidebar_sub: "Riduci la larghezza della sidebar",
+    model: "Modello AI",
+    default_model: "Modello predefinito",
+    data_privacy: "Dati e Privacy",
+    delete_chats: "Elimina tutte le chat",
+    delete_chats_sub: "Cancella tutta la cronologia delle conversazioni",
+    delete_btn: "Elimina tutto",
+    export_data: "Esporta dati",
+    export_data_sub: "Scarica tutte le chat in formato JSON",
+    export_btn: "Esporta",
+    about: "Informazioni",
+    cancel: "Annulla",
+    save: "Salva impostazioni",
+    toast_saved: "Impostazioni salvate!"
+   },
+   fr: {
+    settings_title: "Paramètres",
+    settings_sub: "Personnalisez votre expérience Skola ChatBot",
+    profile: "Profil",
+    name_label: "Comment dois-je vous appeler",
+    style_label: "Style de réponse",
+    language: "Langue",
+    lang_ui_label: "Langue de l'interface",
+    appearance: "Apparence",
+    dark_theme: "Thème sombre",
+    dark_theme_sub: "Activer le mode sombre",
+    compact_sidebar: "Barre latérale compacte",
+    compact_sidebar_sub: "Réduire la largeur de la barre latérale",
+    model: "Modèle IA",
+    default_model: "Modèle par défaut",
+    data_privacy: "Données et Confidentialité",
+    delete_chats: "Supprimer toutes les discussions",
+    delete_chats_sub: "Effacer tout l'historique des conversations",
+    delete_btn: "Tout supprimer",
+    export_data: "Exporter les données",
+    export_data_sub: "Télécharger toutes les discussions en JSON",
+    export_btn: "Exporter",
+    about: "À propos",
+    cancel: "Annuler",
+    save: "Enregistrer les paramètres",
+    toast_saved: "Paramètres enregistrés !"
+   },
+   es: {
+    settings_title: "Configuración",
+    settings_sub: "Personaliza tu experiencia Skola ChatBot",
+    profile: "Perfil",
+    name_label: "Cómo te llamo",
+    style_label: "Estilo de respuesta",
+    language: "Idioma",
+    lang_ui_label: "Idioma de la interfaz",
+    appearance: "Apariencia",
+    dark_theme: "Tema oscuro",
+    dark_theme_sub: "Activar el modo oscuro",
+    compact_sidebar: "Barra lateral compacta",
+    compact_sidebar_sub: "Reducir el ancho de la barra lateral",
+    model: "Modelo AI",
+    default_model: "Modelo predeterminado",
+    data_privacy: "Datos y Privacidad",
+    delete_chats: "Eliminar todos los chats",
+    delete_chats_sub: "Borrar todo el historial de conversaciones",
+    delete_btn: "Eliminar todo",
+    export_data: "Exportar datos",
+    export_data_sub: "Descargar todos los chats en formato JSON",
+    export_btn: "Exportar",
+    about: "Información",
+    cancel: "Cancelar",
+    save: "Guardar configuración",
+    toast_saved: "¡Configuración guardada!"
+   },
+   de: {
+    settings_title: "Einstellungen",
+    settings_sub: "Passe dein Skola ChatBot-Erlebnis an",
+    profile: "Profil",
+    name_label: "Wie soll ich dich nennen",
+    style_label: "Antwortstil",
+    language: "Sprache",
+    lang_ui_label: "Oberflächensprache",
+    appearance: "Erscheinungsbild",
+    dark_theme: "Dunkles Thema",
+    dark_theme_sub: "Dunkelmodus aktivieren",
+    compact_sidebar: "Kompakte Seitenleiste",
+    compact_sidebar_sub: "Breite der Seitenleiste reduzieren",
+    model: "KI-Modell",
+    default_model: "Standardmodell",
+    data_privacy: "Daten & Datenschutz",
+    delete_chats: "Alle Chats löschen",
+    delete_chats_sub: "Gesamten Gesprächsverlauf löschen",
+    delete_btn: "Alles löschen",
+    export_data: "Daten exportieren",
+    export_data_sub: "Alle Chats als JSON herunterladen",
+    export_btn: "Exportieren",
+    about: "Über Skola ChatBot",
+    cancel: "Abbrechen",
+    save: "Einstellungen speichern",
+    toast_saved: "Einstellungen gespeichert!"
+   },
+   ru: {
+    settings_title: "Настройки",
+    settings_sub: "Настройте Skola ChatBot под себя",
+    profile: "Профиль",
+    name_label: "Как вас зовут",
+    style_label: "Стиль ответов",
+    language: "Язык",
+    lang_ui_label: "Язык интерфейса",
+    appearance: "Внешний вид",
+    dark_theme: "Тёмная тема",
+    dark_theme_sub: "Включить тёмный режим",
+    compact_sidebar: "Компактная панель",
+    compact_sidebar_sub: "Уменьшить ширину боковой панели",
+    model: "Модель ИИ",
+    default_model: "Модель по умолчанию",
+    data_privacy: "Данные и конфиденциальность",
+    delete_chats: "Удалить все чаты",
+    delete_chats_sub: "Очистить всю историю диалогов",
+    delete_btn: "Удалить всё",
+    export_data: "Экспорт данных",
+    export_data_sub: "Скачать историю чатов в формате JSON",
+    export_btn: "Экспорт",
+    about: "О программе",
+    cancel: "Отмена",
+    save: "Сохранить настройки",
+    toast_saved: "Настройки сохранены!"
+   },
+   ja: {
+    settings_title: "設定",
+    settings_sub: "Skola ChatBotの体験をカスタマイズ",
+    profile: "プロフィール",
+    name_label: "お名前",
+    style_label: "応答スタイル",
+    language: "言語",
+    lang_ui_label: "UI言語",
+    appearance: "外観",
+    dark_theme: "ダークテーマ",
+    dark_theme_sub: "ダークモードを有効化",
+    compact_sidebar: "コンパクトサイドバー",
+    compact_sidebar_sub: "サイドバー幅を縮小",
+    model: "AIモデル",
+    default_model: "デフォルトモデル",
+    data_privacy: "データとプライバシー",
+    delete_chats: "すべてのチャットを削除",
+    delete_chats_sub: "すべての会話履歴を消去",
+    delete_btn: "すべて削除",
+    export_data: "データをエクスポート",
+    export_data_sub: "チャットをJSON形式でダウンロード",
+    export_btn: "エクスポート",
+    about: "Skola ChatBotについて",
+    cancel: "キャンセル",
+    save: "設定を保存",
+    toast_saved: "設定が保存されました！"
+   },
+   nl: {
+    settings_title: "Instellingen",
+    settings_sub: "Pas je Skola ChatBot-ervaring aan",
+    profile: "Profiel",
+    name_label: "Hoe moet ik je noemen",
+    style_label: "Antwoordstijl",
+    language: "Taal",
+    lang_ui_label: "Interfacetaal",
+    appearance: "Uiterlijk",
+    dark_theme: "Donker thema",
+    dark_theme_sub: "Donkere modus inschakelen",
+    compact_sidebar: "Compacte zijbalk",
+    compact_sidebar_sub: "Breedte van zijbalk verkleinen",
+    model: "AI-model",
+    default_model: "Standaardmodel",
+    data_privacy: "Gegevens & Privacy",
+    delete_chats: "Alle chats verwijderen",
+    delete_chats_sub: "Wis alle gespreksgeschiedenis",
+    delete_btn: "Alles verwijderen",
+    export_data: "Gegevens exporteren",
+    export_data_sub: "Download alle chats als JSON",
+    export_btn: "Exporteren",
+    about: "Over Skola ChatBot",
+    cancel: "Annuleren",
+    save: "Instellingen opslaan",
+    toast_saved: "Instellingen opgeslagen!"
+   },
+   ko: {
+    settings_title: "설정",
+    settings_sub: "Skola ChatBot 환경 맞춤 설정",
+    profile: "프로필",
+    name_label: "이름",
+    style_label: "응답 스타일",
+    language: "언어",
+    lang_ui_label: "인터페이스 언어",
+    appearance: "모양",
+    dark_theme: "다크 테마",
+    dark_theme_sub: "다크 모드 활성화",
+    compact_sidebar: "축소된 사이드바",
+    compact_sidebar_sub: "사이드바 너비 줄이기",
+    model: "AI 모델",
+    default_model: "기본 모델",
+    data_privacy: "데이터 및 개인정보",
+    delete_chats: "모든 채팅 삭제",
+    delete_chats_sub: "모든 대화 기록 지우기",
+    delete_btn: "모두 삭제",
+    export_data: "데이터 내보내기",
+    export_data_sub: "JSON 형식으로 채팅 다운로드",
+    export_btn: "내보내기",
+    about: "정보",
+    cancel: "취소",
+    save: "설정 저장",
+    toast_saved: "설정이 저장되었습니다!"
+   },
+   el: {
+    settings_title: "Ρυθμίσεις",
+    settings_sub: "Προσαρμόστε την εμπειρία σας στο Skola ChatBot",
+    profile: "Προφίλ",
+    name_label: "Πώς να σας αποκαλώ",
+    style_label: "Στυλ απάντησης",
+    language: "Γλώσσα",
+    lang_ui_label: "Γλώσσα διεπαφής",
+    appearance: "Εμφάνιση",
+    dark_theme: "Σκούρο θέμα",
+    dark_theme_sub: "Ενεργοποίηση σκούρας λειτουργίας",
+    compact_sidebar: "Συμπαγής πλευρική γραμμή",
+    compact_sidebar_sub: "Μείωση πλάτους πλευρικής γραμμής",
+    model: "Μοντέλο AI",
+    default_model: "Προεπιλεγμένο μοντέλο",
+    data_privacy: "Δεδομένα & Απόρρητο",
+    delete_chats: "Διαγραφή όλων των συνομιλιών",
+    delete_chats_sub: "Εκκαθάριση όλου του ιστορικού",
+    delete_btn: "Διαγραφή όλων",
+    export_data: "Εξαγωγή δεδομένων",
+    export_data_sub: "Λήψη όλων των συνομιλιών ως JSON",
+    export_btn: "Εξαγωγή",
+    about: "Σχετικά",
+    cancel: "Ακύρωση",
+    save: "Αποθήκευση ρυθμίσεων",
+    toast_saved: "Οι ρυθμίσεις αποθηκεύτηκαν!"
+   },
+   mt: {
+    settings_title: "Settings",
+    settings_sub: "Ippersonalizza l-esperjenza Skola ChatBot tiegħek",
+    profile: "Profil",
+    name_label: "Kif għandi nsejjaħlek",
+    style_label: "Stil ta' tweġiba",
+    language: "Lingwa",
+    lang_ui_label: "Lingwa tal-interface",
+    appearance: "Dehra",
+    dark_theme: "Tema skura",
+    dark_theme_sub: "Attiva l-modalità skura",
+    compact_sidebar: "Sidebar kompatta",
+    compact_sidebar_sub: "Naqqas il-wisa' tas-sidebar",
+    model: "Mudell AI",
+    default_model: "Mudell standard",
+    data_privacy: "Data u Privatezza",
+    delete_chats: "Ħassar iċ-chats kollha",
+    delete_chats_sub: "Ħassar l-istorja kollha tal-konversazzjonijiet",
+    delete_btn: "Ħassar kollox",
+    export_data: "Esporta data",
+    export_data_sub: "Niżżel iċ-chats kollha f'format JSON",
+    export_btn: "Esporta",
+    about: "Dwar",
+    cancel: "Ikkanċella",
+    save: "Issejvja s-settings",
+    toast_saved: "Is-settings ġew issejvjati!"
+   }
+  };
+  settingsTranslations['en-gb'] = Object.assign({}, settingsTranslations['en']);
+
+  function applySettingsLanguage(langCode) {
+   const code = (langCode || document.getElementById('languageSelect').value || 'en').toLowerCase().split('-')[0];
+   const dict = settingsTranslations[code] || settingsTranslations['en'] || settingsTranslations['it'];
+
+   const headerTitle = document.querySelector('header h1');
+   if (headerTitle) headerTitle.textContent = dict.settings_title;
+   const headerSub = document.querySelector('header p');
+   if (headerSub) headerSub.textContent = dict.settings_sub;
+
+   const appearanceTitle = document.getElementById('appearanceTitle');
+   if (appearanceTitle) appearanceTitle.textContent = dict.appearance;
+   const darkModeLabel = document.getElementById('darkModeLabel');
+   if (darkModeLabel) darkModeLabel.textContent = dict.dark_theme;
+   const darkModeSub = document.getElementById('darkModeSub');
+   if (darkModeSub) darkModeSub.textContent = dict.dark_theme_sub;
+
+   const compactSidebarLabel = document.getElementById('compactSidebarLabel');
+   if (compactSidebarLabel) compactSidebarLabel.textContent = dict.compact_sidebar;
+   const compactSidebarSub = document.getElementById('compactSidebarSub');
+   if (compactSidebarSub) compactSidebarSub.textContent = dict.compact_sidebar_sub;
+
+   const modelTitle = document.getElementById('modelTitle');
+   if (modelTitle) modelTitle.textContent = dict.model;
+   const defaultModelLabel = document.getElementById('defaultModelLabel');
+   if (defaultModelLabel) defaultModelLabel.textContent = dict.default_model;
+
+   const privacyTitle = document.getElementById('privacyTitle');
+   if (privacyTitle) privacyTitle.textContent = dict.data_privacy;
+   const deleteChatsLabel = document.getElementById('deleteChatsLabel');
+   if (deleteChatsLabel) deleteChatsLabel.textContent = dict.delete_chats;
+   const deleteChatsSub = document.getElementById('deleteChatsSub');
+   if (deleteChatsSub) deleteChatsSub.textContent = dict.delete_chats_sub;
+   const deleteChatsBtn = document.getElementById('deleteChatsBtn');
+   if (deleteChatsBtn) deleteChatsBtn.textContent = dict.delete_btn;
+
+   const exportDataLabel = document.getElementById('exportDataLabel');
+   if (exportDataLabel) exportDataLabel.textContent = dict.export_data;
+   const exportDataSub = document.getElementById('exportDataSub');
+   if (exportDataSub) exportDataSub.textContent = dict.export_data_sub;
+   const exportDataBtn = document.getElementById('exportDataBtn');
+   if (exportDataBtn) exportDataBtn.textContent = dict.export_btn;
+
+   const aboutTitle = document.getElementById('aboutTitle');
+   if (aboutTitle) aboutTitle.textContent = dict.about;
+   const cancelBtn = document.getElementById('cancelBtn');
+   if (cancelBtn) cancelBtn.textContent = dict.cancel;
+   const saveBtn = document.getElementById('saveBtn');
+   if (saveBtn) saveBtn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i> ${dict.save}`;
+
+   if (window.lucide) lucide.createIcons();
+  }
+
+  function onLanguageChange() {
+   const selected = document.getElementById('languageSelect').value;
+   applySettingsLanguage(selected);
+  }
+
+    function showToast(message) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = message;
+    t.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      t.classList.remove('opacity-0', 'translate-y-2');
+    });
+    if (window._toastTimer) clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      t.classList.add('opacity-0', 'translate-y-2');
+      setTimeout(() => t.classList.add('hidden'), 300);
+    }, 2500);
+  }
+  const toast = showToast;
+
+  function syncDarkModeUI() {
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    const darkIcon = document.getElementById('darkModeIcon');
+    if (darkIcon) darkIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    const toggle = document.getElementById('darkModeToggle');
+    if (toggle) {
+      toggle.classList.toggle('toggle-active', isDark);
+      toggle.setAttribute('aria-checked', String(isDark));
+    }
+    const headerToggle = document.querySelector('header button[aria-label="Cambia tema"]');
+    if (headerToggle) headerToggle.setAttribute('aria-pressed', String(isDark));
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', isDark ? '#080808' : '#fffafa');
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function toggleDarkMode() {
+    isDark = !isDark;
+    localStorage.setItem('tai-dark', isDark ? 'true' : 'false');
+    localStorage.setItem('tai-theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('nyra_theme', isDark ? 'dark' : 'light');
+    syncDarkModeUI();
+  }
+
+  function toggleDarkModeSetting() {
+    toggleDarkMode();
+  }
+
+  function toggleCompactSidebar() {
+    isCompactSidebar = !isCompactSidebar;
+    localStorage.setItem('tai-compact-sidebar', isCompactSidebar ? 'true' : 'false');
+    const toggle = document.getElementById('compactSidebarToggle');
+    if (toggle) {
+      toggle.classList.toggle('toggle-active', isCompactSidebar);
+      toggle.setAttribute('aria-checked', String(isCompactSidebar));
+    }
+  }
+
+  let isHighContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+  let isReduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+
+  function applyGlobalAccessibility() {
+    const font = localStorage.getItem('tai-a11y-fontsize') || 'normal';
+    const highContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+    const reduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+    const focusRing = localStorage.getItem('tai-a11y-focusring') === 'true';
+    const lineHeight = localStorage.getItem('tai-a11y-lineheight') === 'true';
+    const dyslexicFont = localStorage.getItem('tai-a11y-dyslexic') === 'true';
+    const monochrome = localStorage.getItem('tai-a11y-monochrome') === 'true';
+
+    const docEl = document.documentElement;
+    docEl.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-font-xxlarge');
+    if (font === 'large') docEl.classList.add('a11y-font-large');
+    else if (font === 'xlarge') docEl.classList.add('a11y-font-xlarge');
+    else if (font === 'xxlarge') docEl.classList.add('a11y-font-xxlarge');
+
+    docEl.classList.toggle('a11y-high-contrast', highContrast);
+    docEl.classList.toggle('a11y-reduce-motion', reduceMotion);
+    docEl.classList.toggle('a11y-focus-ring', focusRing);
+    docEl.classList.toggle('a11y-line-height', lineHeight);
+    docEl.classList.toggle('a11y-dyslexic-font', dyslexicFont);
+    docEl.classList.toggle('a11y-monochrome', monochrome);
+
+    const fontSelect = document.getElementById('fontSizeSelect');
+    if (fontSelect) fontSelect.value = font;
+
+    const hcToggle = document.getElementById('highContrastToggle');
+    if (hcToggle) { hcToggle.classList.toggle('toggle-active', highContrast); hcToggle.setAttribute('aria-checked', String(highContrast)); }
+
+    const rmToggle = document.getElementById('reducedMotionToggle');
+    if (rmToggle) { rmToggle.classList.toggle('toggle-active', reduceMotion); rmToggle.setAttribute('aria-checked', String(reduceMotion)); }
+
+    const frToggle = document.getElementById('focusRingToggle');
+    if (frToggle) { frToggle.classList.toggle('toggle-active', focusRing); frToggle.setAttribute('aria-checked', String(focusRing)); }
+
+    const lhToggle = document.getElementById('lineHeightToggle');
+    if (lhToggle) { lhToggle.classList.toggle('toggle-active', lineHeight); lhToggle.setAttribute('aria-checked', String(lineHeight)); }
+
+    const dfToggle = document.getElementById('dyslexicFontToggle');
+    if (dfToggle) { dfToggle.classList.toggle('toggle-active', dyslexicFont); dfToggle.setAttribute('aria-checked', String(dyslexicFont)); }
+
+    const monoToggle = document.getElementById('monochromeToggle');
+    if (monoToggle) { monoToggle.classList.toggle('toggle-active', monochrome); monoToggle.setAttribute('aria-checked', String(monochrome)); }
+  }
+
+  function changeFontSize(val) {
+    localStorage.setItem('tai-a11y-fontsize', val);
+    applyGlobalAccessibility();
+    showToast('Dimensione del testo aggiornata');
+  }
+
+  function toggleHighContrast() {
+    const curr = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+    localStorage.setItem('tai-a11y-highcontrast', (!curr).toString());
+    applyGlobalAccessibility();
+    showToast(!curr ? 'Contrasto elevato attivo' : 'Contrasto elevato disattivato');
+  }
+
+  function toggleReducedMotion() {
+    const curr = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+    localStorage.setItem('tai-a11y-reducemotion', (!curr).toString());
+    applyGlobalAccessibility();
+    showToast(!curr ? 'Riduzione animazioni attiva' : 'Animazioni attive');
+  }
+
+  function toggleFocusRing() {
+    const curr = localStorage.getItem('tai-a11y-focusring') === 'true';
+    localStorage.setItem('tai-a11y-focusring', (!curr).toString());
+    applyGlobalAccessibility();
+    showToast(!curr ? 'Indicatore focus attivo' : 'Indicatore focus disattivato');
+  }
+
+  function toggleLineHeight() {
+    const curr = localStorage.getItem('tai-a11y-lineheight') === 'true';
+    localStorage.setItem('tai-a11y-lineheight', (!curr).toString());
+    applyGlobalAccessibility();
+    showToast(!curr ? 'Spaziatura righe maggiorata' : 'Spaziatura righe standard');
+  }
+
+  function toggleDyslexicFont() {
+    const curr = localStorage.getItem('tai-a11y-dyslexic') === 'true';
+    localStorage.setItem('tai-a11y-dyslexic', (!curr).toString());
+    applyGlobalAccessibility();
+    showToast(!curr ? 'Font dislessia attivo' : 'Font standard attivo');
+  }
+
+  function toggleMonochrome() {
+    const curr = localStorage.getItem('tai-a11y-monochrome') === 'true';
+    localStorage.setItem('tai-a11y-monochrome', (!curr).toString());
+    applyGlobalAccessibility();
+    showToast(!curr ? 'Modalità monocromatica attiva' : 'Modalità a colori attiva');
+  }
+
+  function initSettings() {
+    try {
+      applyGlobalAccessibility();
+      syncDarkModeUI();
+
+      // Compact sidebar
+      const cToggle = document.getElementById('compactSidebarToggle');
+      if (cToggle) cToggle.classList.toggle('toggle-active', isCompactSidebar);
+
+      // User name
+      const storedAccount = JSON.parse(localStorage.getItem('tai-user-account') || '{}');
+      const currUser = JSON.parse(localStorage.getItem('tai-user') || '{}');
+      const resolvedName = localStorage.getItem('tai-name') || storedAccount.name || currUser.name || '';
+      const nameInp = document.getElementById('nameInput');
+      const pfpName = document.getElementById('userPfpNameDisplay');
+      if (nameInp) {
+        nameInp.value = resolvedName;
+        if (pfpName) pfpName.textContent = resolvedName || 'User';
+        nameInp.addEventListener('input', (e) => {
+          if (pfpName) pfpName.textContent = e.target.value.trim() || 'User';
+        });
+      }
+
+      // Account email & pin
+      if (document.getElementById('accountEmail')) {
+        document.getElementById('accountEmail').value = storedAccount.email || currUser.email || '';
+      }
+      if (document.getElementById('accountPin')) {
+        document.getElementById('accountPin').value = storedAccount.pin || '';
+      }
+      if (document.getElementById('localModelVisibility')) {
+        document.getElementById('localModelVisibility').value = storedAccount.localModelVisibility || 'private';
+      }
+
+      // Persona & Custom prompt
+      if (document.getElementById('personaSelect')) {
+        document.getElementById('personaSelect').value = localStorage.getItem('t-ai-persona') || localStorage.getItem('tai-persona') || storedAccount.persona || 'amichevole';
+      }
+      if (document.getElementById('customPromptInput')) {
+        document.getElementById('customPromptInput').value = localStorage.getItem('t-ai-custom-prompt') || localStorage.getItem('tai-custom-prompt') || storedAccount.customPrompt || '';
+      }
+
+      // Auto-save interval
+      if (document.getElementById('autoSaveIntervalSelect')) {
+        document.getElementById('autoSaveIntervalSelect').value = localStorage.getItem('tai_autosave_interval') || '5000';
+      }
+
+      // Language
+      const langSelect = document.getElementById('languageSelect');
+      if (langSelect) {
+        const activeLang = localStorage.getItem('tai-language') || localStorage.getItem('tai_ui_language') || localStorage.getItem('tai-lang') || localStorage.getItem('t-ai-lang') || 'it';
+        const found = Array.from(langSelect.options).find(o => o.value === activeLang || o.value === activeLang.split('-')[0]);
+        if (found) langSelect.value = found.value;
+      }
+
+      // Default model
+      const modelSelect = document.getElementById('defaultModelSelect');
+      if (modelSelect) {
+        const chatSettings = readChatSettings();
+        const savedModel = chatSettings.modelId || localStorage.getItem('tai-model') || defaultModel;
+        const modelExists = Array.from(modelSelect.options).some(option => option.value === savedModel);
+        modelSelect.value = modelExists ? savedModel : 'openai/gpt-5-nano';
+        defaultModel = modelSelect.value;
+      }
+
+      // API keys remain local to this browser.
+      const googleKey = document.getElementById('googleSearchKey');
+      const googleCx = document.getElementById('googleSearchCx');
+      if (googleKey) googleKey.value = localStorage.getItem('tai_google_search_key') || '';
+      if (googleCx) googleCx.value = localStorage.getItem('tai_google_search_cx') || '';
+
+      applySettingsLanguage(userLanguage);
+    } catch (err) {
+      console.warn('[Settings] Init warning:', err);
+    } finally {
+      if (window.lucide) lucide.createIcons();
+    }
+  }
+
+  function logOffCurrent() {
+    if (!confirm('Vuoi disconnetterti da questo dispositivo?')) return;
+    localStorage.removeItem('tai-user');
+    showToast('Disconnessione effettuata...');
+    setTimeout(() => { window.location.href = 'chat-now.html'; }, 600);
+  }
+
+  function logAllOff() {
+    if (!confirm('Vuoi disconnettere tutti i dispositivi collegati al tuo account?')) return;
+    localStorage.removeItem('tai-user');
+    localStorage.setItem('tai_session_version', Date.now().toString());
+    showToast('Tutti i dispositivi sono stati disconnessi.');
+    setTimeout(() => { window.location.href = 'chat-now.html'; }, 700);
+  }
+
+  function deleteUserAccount() {
+    const confirm1 = confirm('ATTENZIONE: Sei sicuro di voler eliminare definitivamente il tuo account?\n\nTutte le tue chat, credenziali e impostazioni verranno cancellate per sempre.');
+    if (!confirm1) return;
+    const confirm2 = confirm('Confermi la cancellazione definitiva dell\'account Skola ChatBot?');
+    if (!confirm2) return;
+
+    localStorage.removeItem('tai-user-account');
+    localStorage.removeItem('tai-user');
+    localStorage.removeItem('tai-chats');
+    localStorage.removeItem('tai_is_premium');
+    localStorage.removeItem('tai_27_whitelisted');
+    sessionStorage.clear();
+
+    showToast('Account eliminato con successo.');
+    setTimeout(() => { window.location.href = 'chat-now.html'; }, 800);
+  }
+
+  function deleteAllChats() {
+    if (!confirm('Sei sicuro? Tutte le chat verranno eliminate permanentemente.')) return;
+    localStorage.removeItem('tai-chats');
+    showToast('Tutte le chat sono state eliminate');
+  }
+
+  function exportData() {
+    try {
+      const chats = JSON.parse(localStorage.getItem('tai-chats') || '[]');
+      const user = JSON.parse(localStorage.getItem('tai-user') || '{}');
+      const account = JSON.parse(localStorage.getItem('tai-user-account') || '{}');
+      const backupObj = {
+        version: '29.4',
+        timestamp: new Date().toISOString(),
+        name: localStorage.getItem('tai-name') || 'User',
+        lang: localStorage.getItem('tai-lang') || 'it',
+        chats: chats,
+        user: user,
+        account: account,
+        settings: {
+          dark: isDark,
+          compactSidebar: isCompactSidebar,
+          model: localStorage.getItem('tai-model') || 'gpt-6-luna',
+          persona: localStorage.getItem('t-ai-persona') || 'amichevole',
+          customPrompt: localStorage.getItem('t-ai-custom-prompt') || '',
+          autoSaveInterval: localStorage.getItem('tai_autosave_interval') || '5000'
+        }
+      };
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `t-ai-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Archivio JSON esportato con successo!');
+    } catch (e) {
+      showToast('Errore durante l\'esportazione dei dati.');
+    }
+  }
+
+  function handleImportJson(inputEl) {
+    const file = inputEl.files && inputEl.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (data.chats && Array.isArray(data.chats)) {
+          localStorage.setItem('tai-chats', JSON.stringify(data.chats));
+        }
+        if (data.account) {
+          localStorage.setItem('tai-user-account', JSON.stringify(data.account));
+        }
+        if (data.user) {
+          localStorage.setItem('tai-user', JSON.stringify(data.user));
+        }
+        if (data.name) localStorage.setItem('tai-name', data.name);
+        if (data.lang) {
+          localStorage.setItem('tai-lang', data.lang);
+          localStorage.setItem('tai-language', data.lang);
+        }
+        if (data.settings) {
+          if (data.settings.persona) localStorage.setItem('t-ai-persona', data.settings.persona);
+          if (data.settings.customPrompt) localStorage.setItem('t-ai-custom-prompt', data.settings.customPrompt);
+          if (data.settings.model) {
+            const modelSelect = document.getElementById('defaultModelSelect');
+            const importedModel = Array.from(modelSelect?.options || []).find(option => option.value === data.settings.model);
+            if (importedModel) {
+              persistChatModelPreference(data.settings.model, importedModel.dataset.modelName || importedModel.textContent.trim());
+            } else {
+              localStorage.setItem('tai-model', data.settings.model);
+            }
+          }
+          if (data.settings.autoSaveInterval) localStorage.setItem('tai_autosave_interval', data.settings.autoSaveInterval);
+          if (typeof data.settings.dark === 'boolean') {
+            const importedTheme = data.settings.dark ? 'dark' : 'light';
+            localStorage.setItem('tai-dark', data.settings.dark ? 'true' : 'false');
+            localStorage.setItem('tai-theme', importedTheme);
+            localStorage.setItem('nyra_theme', importedTheme);
+          }
+          if (typeof data.settings.compactSidebar === 'boolean') {
+            localStorage.setItem('tai-compact-sidebar', data.settings.compactSidebar ? 'true' : 'false');
+          }
+        }
+        showToast('Dati importati con successo!');
+        initSettings();
+      } catch (err) {
+        alert('File JSON non valido o danneggiato.');
+      }
+    };
+    reader.readAsText(file);
+    inputEl.value = '';
+  }
+
+  function saveSettings(exitToChat = false) {
+    userName = (document.getElementById('nameInput')?.value || '').trim() || 'User';
+    userLanguage = document.getElementById('languageSelect')?.value || 'it';
+    const personaVal = document.getElementById('personaSelect')?.value || 'amichevole';
+    const customPromptVal = (document.getElementById('customPromptInput')?.value || '').trim();
+    const modelSelect = document.getElementById('defaultModelSelect');
+    defaultModel = modelSelect?.value || 'openai/gpt-5-nano';
+    const selectedModelName = modelSelect?.selectedOptions?.[0]?.dataset.modelName || modelSelect?.selectedOptions?.[0]?.textContent?.trim() || defaultModel;
+
+    // Account fields
+    const accountEmail = (document.getElementById('accountEmail')?.value || '').trim();
+    const accountPassword = document.getElementById('accountPassword')?.value || '';
+    const accountPin = (document.getElementById('accountPin')?.value || '').trim();
+    const localModelVisibility = document.getElementById('localModelVisibility')?.value || 'private';
+
+    // Auto-Save interval
+    const autoSaveInterval = document.getElementById('autoSaveIntervalSelect')?.value || '5000';
+    localStorage.setItem('tai_autosave_interval', autoSaveInterval);
+
+    // Keep Google Search credentials in this browser only.
+    const googleKey = document.getElementById('googleSearchKey');
+    const googleCx = document.getElementById('googleSearchCx');
+    if (googleKey) localStorage.setItem('tai_google_search_key', googleKey.value.trim());
+    if (googleCx) localStorage.setItem('tai_google_search_cx', googleCx.value.trim());
+
+    // Update account object
+    const storedAccount = JSON.parse(localStorage.getItem('tai-user-account') || '{}');
+    if (accountEmail) storedAccount.email = accountEmail;
+    if (accountPassword) storedAccount.password = btoa(accountPassword);
+    if (accountPin !== undefined) storedAccount.pin = accountPin || null;
+    storedAccount.localModelVisibility = localModelVisibility;
+    storedAccount.name = userName;
+    storedAccount.lang = userLanguage;
+    storedAccount.persona = personaVal;
+    storedAccount.customPrompt = customPromptVal;
+    localStorage.setItem('tai-user-account', JSON.stringify(storedAccount));
+
+    // Update main storage keys
+    localStorage.setItem('tai-name', userName);
+    localStorage.setItem('tai-lang', userLanguage);
+    localStorage.setItem('tai-language', userLanguage);
+    localStorage.setItem('tai_ui_language', userLanguage);
+    localStorage.setItem('t-ai-lang', userLanguage);
+    // Keep the chat's own settings in sync with this default model selector.
+    persistChatModelPreference(defaultModel, selectedModelName);
+    localStorage.setItem('tai-persona', personaVal);
+    localStorage.setItem('t-ai-persona', personaVal);
+    localStorage.setItem('tai-custom-prompt', customPromptVal);
+    localStorage.setItem('t-ai-custom-prompt', customPromptVal);
+    localStorage.setItem('tai-dark', isDark ? 'true' : 'false');
+    localStorage.setItem('tai-theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('nyra_theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('tai-compact-sidebar', isCompactSidebar ? 'true' : 'false');
+
+    // Update current active user session
+    const currU = JSON.parse(localStorage.getItem('tai-user') || '{}');
+    currU.authenticated = true;
+    currU.name = userName;
+    currU.lang = userLanguage;
+    currU.persona = personaVal;
+    currU.customPrompt = customPromptVal;
+    localStorage.setItem('tai-user', JSON.stringify(currU));
+
+    // Toast feedback
+    const code = userLanguage.toLowerCase().split('-')[0];
+    const dict = settingsTranslations[code] || settingsTranslations['it'] || settingsTranslations['en'];
+    showToast(dict.toast_saved || 'Impostazioni salvate con successo!');
+
+    // Visual button feedback
+    const sBtn = document.getElementById('saveBtn');
+    if (sBtn) {
+      const originalHTML = sBtn.innerHTML;
+      sBtn.innerHTML = '<i data-lucide="check-check" class="w-4 h-4 text-emerald-500"></i> Salvato!';
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => { sBtn.innerHTML = originalHTML; if (window.lucide) lucide.createIcons(); }, 1800);
+    }
+
+    if (exitToChat) {
+      setTimeout(() => { window.location.href = 'app/'; }, 500);
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+   initSettings();
+  });
+ 
+  // Toggle "Mostra di più" section in settings
+  window.toggleMoreSettings = function() {
+    const container = document.getElementById('moreSettingsContainer');
+    const icon = document.getElementById('showMoreIcon');
+    const btn = document.getElementById('showMoreSettingsBtn');
+    if (!container) return;
+    
+    if (container.classList.contains('hidden')) {
+      container.classList.remove('hidden');
+      if (icon) icon.style.transform = 'rotate(180deg)';
+      if (btn) btn.classList.add('border-blue-500/40', 'bg-blue-50/40', 'dark:bg-blue-950/20');
+      localStorage.setItem('tai_settings_more_open', 'true');
+      setTimeout(() => { if (window.lucide) lucide.createIcons(); }, 30);
+    } else {
+      container.classList.add('hidden');
+      if (icon) icon.style.transform = 'rotate(0deg)';
+      if (btn) btn.classList.remove('border-blue-500/40', 'bg-blue-50/40', 'dark:bg-blue-950/20');
+      localStorage.setItem('tai_settings_more_open', 'false');
+    }
+    if (window.lucide) lucide.createIcons();
+  };
+
+  // Restore "Mostra di più" state if user previously expanded it
+  if (localStorage.getItem('tai_settings_more_open') === 'true') {
+    setTimeout(() => {
+      const container = document.getElementById('moreSettingsContainer');
+      const icon = document.getElementById('showMoreIcon');
+      if (container) container.classList.remove('hidden');
+      if (icon) icon.style.transform = 'rotate(180deg)';
+    }, 100);
+  }
+
+  window.togglePassVisibility = function(inpId, iconId) {
+    const inp = document.getElementById(inpId);
+    const icon = document.getElementById(iconId);
+    if (!inp) return;
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      if (icon) icon.setAttribute('data-lucide', 'eye-off');
+    } else {
+      inp.type = 'password';
+      if (icon) icon.setAttribute('data-lucide', 'eye');
+    }
+    if (window.lucide) lucide.createIcons();
+  };
+
+</script>
+
+<script>if (window.lucide) lucide.createIcons();</script>
+
+</body>
+</html>

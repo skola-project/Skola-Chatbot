@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>T-Ai - Privacy Policy</title>
+ <link rel="icon" href="icon.png?v=3" type="image/png">
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script>tailwind.config = { darkMode: 'class' }</script>
+ <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+ <style>
+  body { font-family: 'Ubuntu', system-ui, -apple-system, sans-serif; }
+  .prose p { margin-bottom: 1rem; line-height: 1.7; }
+  .prose h2 { margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.3rem; font-weight: 700; color: #111827; }
+  .dark .prose h2 { color: #f3f4f6; }
+  .prose h3 { margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: #374151; }
+  .dark .prose h3 { color: #d1d5db; }
+  .prose ul { margin-left: 1.5rem; margin-bottom: 1rem; list-style-type: disc; }
+  .prose li { margin-bottom: 0.5rem; }
+  .prose strong { color: #111827; }
+  .dark .prose strong { color: #f3f4f6; }
+ </style>
+
+<style>
+ html.a11y-font-large { font-size: 115% !important; }
+ html.a11y-font-xlarge { font-size: 130% !important; }
+ html.a11y-font-xxlarge { font-size: 145% !important; }
+ html.a11y-high-contrast { filter: contrast(125%); }
+ html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+ html.a11y-focus-ring *:focus-visible { outline: 3px solid #3b82f6 !important; outline-offset: 2px !important; }
+</style>
+
+<style id="tai-global-a11y-css">
+  html.a11y-font-large { font-size: 115% !important; }
+  html.a11y-font-xlarge { font-size: 130% !important; }
+  html.a11y-font-xxlarge { font-size: 145% !important; }
+  html.a11y-high-contrast { filter: contrast(125%); }
+  html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+  html.a11y-focus-ring *:focus-visible { outline: 3px solid #000000 !important; outline-offset: 2px !important; }
+  .dark html.a11y-focus-ring *:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px !important; }
+  html.a11y-line-height * { line-height: 1.8 !important; }
+  html.a11y-dyslexic-font * { font-family: 'Comic Sans MS', 'Chalkboard SE', 'OpenDyslexic', sans-serif !important; }
+  html.a11y-monochrome { filter: grayscale(100%) !important; }
+</style>
+  <link rel="stylesheet" href="site-theme.css?v=2">
+ <link rel="stylesheet" href="ubuntu-font.css">
+</head>
+<body class="bg-white dark:bg-[#0f1012] text-[#1f2937] dark:text-[#e5e7eb] antialiased min-h-screen pb-20">
+
+ <!-- Universal Loading Splash Screen (3 Seconds for Standard Pages) -->
+ <div id="loadingScreen" style="position: fixed; inset: 0; z-index: 99999; background: #000000 !important; color: #ffffff !important; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.4s ease, visibility 0.4s ease; cursor: pointer;">
+  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; max-width: 90%; color: #ffffff !important;">
+   <img src="icon.png?v=3" alt="T-Ai Logo" style="width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;">
+   
+   <div style="width: 32px; height: 32px; border: 3px solid rgba(255, 255, 255, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spinnerPulse 0.75s linear infinite;"></div>
+   
+   <span style="color: #ffffff !important; font-size: 15px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;">T-Ai</span>
+   
+   <p id="loadingDelayedNotice" style="display: none; color: #f3f4f6 !important; font-size: 13px; font-weight: 500; margin-top: 8px; max-width: 280px; line-height: 1.4; opacity: 0; transition: opacity 0.3s ease;">
+    Caricamento sta prendendo più del previsto
+   </p>
+  </div>
+ </div>
+
+ <script>
+  (function() {
+    function hideSplashScreen() {
+      const loader = document.getElementById('loadingScreen');
+      if (loader) {
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        setTimeout(() => {
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 400);
+      }
+    }
+
+    const loaderEl = document.getElementById('loadingScreen');
+    if (loaderEl) loaderEl.addEventListener('click', hideSplashScreen);
+
+    setTimeout(() => {
+      const notice = document.getElementById('loadingDelayedNotice');
+      if (notice) {
+        notice.style.display = 'block';
+        setTimeout(() => { notice.style.opacity = '1'; }, 20);
+      }
+    }, 2200);
+
+    // 3 Seconds for Standard Pages
+    setTimeout(hideSplashScreen, 3000);
+
+    window.addEventListener('load', () => {
+      setTimeout(hideSplashScreen, 2000);
+    });
+  })();
+ </script>
+
+
+ <!-- Header -->
+ <header class="sticky top-0 z-20 bg-white/95 dark:bg-[#0f1012]/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+  <div class="max-w-[960px] mx-auto px-6 py-4 flex items-center justify-between">
+   <div class="flex items-center gap-3">
+    <img src="icon.png?v=3" alt="T-Ai Logo" class="w-8 h-8 rounded-full">
+    <span class="font-bold text-lg text-gray-900 dark:text-white">T-Ai</span>
+   </div>
+   <div class="flex items-center gap-2">
+    <a href="terms.html" class="px-3 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium transition text-gray-600 dark:text-gray-300">Termini</a>
+    <a href="cookies.html" class="px-3 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium transition text-gray-600 dark:text-gray-300">Cookie</a>
+    <a href="accessibility.html" class="px-3 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium transition text-gray-600 dark:text-gray-300">Accessibilità</a>
+    <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100 text-sm font-semibold transition ml-2">
+     <i data-lucide="arrow-left" class="w-4 h-4"></i> Torna a T-Ai
+    </a>
+   </div>
+  </div>
+ </header>
+
+ <main class="max-w-[760px] mx-auto px-6 pt-12">
+  <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">Informativa sulla Privacy</h1>
+  <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Ultimo aggiornamento: 12 Settembre 2026 • Conforme a GDPR (Regolamento UE 2016/679) e CCPA</p>
+  
+  <div class="prose text-gray-600 dark:text-gray-300 mt-8">
+   <h2>1. Titolare del Trattamento</h2>
+   <p>Il titolare del trattamento dei dati per i servizi forniti tramite l'applicazione <strong>T-Ai</strong> è <strong>T-Products Inc.</strong> (di seguito "T-Products" o "Noi"). La nostra filosofia è fondata sulla massima trasparenza, riservatezza e minimizzazione della raccolta dati.</p>
+   
+   <h3>1.1 Informazioni di Contatto</h3>
+   <p>Per qualsiasi domanda relativa alla privacy o per esercitare i tuoi diritti, puoi contattarci tramite:</p>
+   <ul>
+    <li><strong>Email:</strong> privacy@t-products.com</li>
+    <li><strong>Indirizzo:</strong> T-Products Inc., 123 Innovation Street, Tech City, 12345</li>
+    <li><strong>Sito Web:</strong> https://t-products.com</li>
+   </ul>
+
+   <h2>2. Principi di Minimizzazione dei Dati</h2>
+   <p>T-Ai è architettata secondo il principio di <em>Data Privacy by Design</em> e <em>Data Privacy by Default</em>:</p>
+   <ul>
+    <li><strong>Nessun tracciamento invasivo:</strong> Non utilizziamo tracker di terze parti, pixel pubblicitari né broker di dati. Non vendiamo i tuoi dati a terze parti.</li>
+    <li><strong>Elaborazione Client-Side:</strong> Le cronologie delle chat, i prompt e le preferenze vengono salvati esclusivamente nella memoria locale del tuo browser (<code>localStorage</code>) o in memoria di sessione (<code>sessionStorage</code>).</li>
+    <li><strong>Modelli Locali Privati:</strong> Se utilizzi un modello locale (Ollama / LocalAI), l'inferenza avviene interamente sul tuo dispositivo senza che alcun dato lasci la tua rete.</li>
+    <li><strong>Minimal Data Collection:</strong> Raccogliamo solo i dati strettamente necessari per erogare il servizio richiesto.</li>
+   </ul>
+
+   <h2>3. Dati Raccolti e Finalità</h2>
+   <p>Raccogliamo unicamente i dati strettamente necessari per erogare il servizio:</p>
+   
+   <h3>3.1 Dati di Autenticazione (se registrato)</h3>
+   <ul>
+    <li><strong>Email:</strong> Indirizzo email per creare l'account e consentire l'accesso multipiattaforma.</li>
+    <li><strong>Password:</strong> Password cifrata (hash crittografico con bcrypt) per la sicurezza dell'account.</li>
+    <li><strong>PIN di sicurezza (opzionale):</strong> Codice numerico a 6 cifre per la protezione locale dell'account.</li>
+    <li><strong>Nome Utente:</strong> Nome preferito per personalizzare l'esperienza (solo su sign up).</li>
+   </ul>
+   
+   <h3>3.2 Dati Tecnici di Connessione</h3>
+   <ul>
+    <li><strong>Log temporanei anonimi:</strong> Log di rete anonimi necessari a garantire la sicurezza del traffico, la prevenzione da attacchi DDoS e la continuità del servizio.</li>
+    <li><strong>Indirizzo IP anonimizzato:</strong> Solo per scopi di sicurezza, non per profilazione.</li>
+    <li><strong>User Agent:</strong> Informazioni sul browser/dispositivo per compatibilità tecnica.</li>
+   </ul>
+   
+   <h3>3.3 Dati di Utilizzo (se configurato)</h3>
+   <ul>
+    <li><strong>Preferenze dell'interfaccia:</strong> Tema (chiaro/scuro), lingua, dimensione sidebar.</li>
+    <li><strong>Preferenze del modello:</strong> Modello AI selezionato, parametri di temperatura.</li>
+    <li><strong>Custom Prompt:</strong> Eventuali prompt personalizzati che l'utente configura.</li>
+    <li><strong>Modo di interazione:</strong> Preferenze di stile (amichevole, professionale, ecc.).</li>
+   </ul>
+
+   <h2>4. Condivisione con Terze Parti e Fornitori di AI</h2>
+   <p>Quando invii un messaggio utilizzando i modelli cloud di T-Ai, la richiesta viene instradata tramite connessioni cifrate (TLS 1.3) verso i provider AI partner:</p>
+   
+   <h3>4.1 Provider AI Utilizzati</h3>
+   <ul>
+    <li><strong>Google Gemini API:</strong> Per modelli Gemini (API key configurata in .env)</li>
+    <li><strong>OpenAI API:</strong> Per modelli ChatGPT (API key configurata in .env)</li>
+    <li><strong>Pollinations AI:</strong> Per modelli gratuiti e fallback</li>
+    <li><strong>GitHub:</strong> Per integrazioni con servizi GitHub (se configurato)</li>
+   </ul>
+   
+   <h3>4.2 Politiche dei Provider</h3>
+   <p>I prompt non vengono utilizzati per addestrare modelli pubblici senza esplicito consenso dell'utente. Ciascun provider ha la propria politica di privacy:</p>
+   <ul>
+    <li><strong>Google:</strong> https://policies.google.com/privacy</li>
+    <li><strong>OpenAI:</strong> https://openai.com/policies/privacy-policy</li>
+    <li><strong>Pollinations:</strong> https://pollinations.ai/privacy</li>
+   </ul>
+
+   <h2>5. Diritti dell'Utente (GDPR e CCPA)</h2>
+   <p>In conformità agli articoli 15-22 del GDPR e alle disposizioni CCPA, hai il diritto di:</p>
+   
+   <h3>5.1 Diritti GDPR</h3>
+   <ul>
+    <li><strong>Diritto di Accesso:</strong> Accedere ai tuoi dati personali e richiederne una copia (tramite la funzione di esportazione JSON in Impostazioni).</li>
+    <li><strong>Diritto di Rettifica:</strong> Rettificare o aggiornare le tue credenziali in qualsiasi momento.</li>
+    <li><strong>Diritto alla Cancellazione:</strong> Richiedere la <strong>cancellazione definitiva</strong> del tuo account e di tutti i dati associati tramite il pulsante "Elimina Account" nelle Impostazioni.</li>
+    <li><strong>Diritto alla Portabilità:</strong> Ricevere i tuoi dati in un formato strutturato, comunemente usato e leggibile da una macchina.</li>
+    <li><strong>Diritto di Revoca:</strong> Revocare il consenso in qualsiasi momento.</li>
+    <li><strong>Diritto di Opposizione:</strong> Opporti al trattamento dei tuoi dati per motivi legittimi.</li>
+   </ul>
+   
+   <h3>5.2 Diritti CCPA</h3>
+   <ul>
+    <li><strong>Diritto di Sapere:</strong> Informazione sulle categorie di dati personali raccolti.</li>
+    <li><strong>Diritto di Cancellazione:</strong> Richiesta di cancellazione dei dati personali.</li>
+    <li><strong>Diritto di Non Discriminazione:</strong> Non discriminazione per esercizio dei diritti di privacy.</li>
+   </ul>
+
+   <h2>6. Sicurezza e Conservazione</h2>
+   <p>Applichiamo protocolli di sicurezza standard di settore per proteggere le informazioni trattate:</p>
+   
+   <h3>6.1 Misure di Sicurezza</h3>
+   <ul>
+    <li><strong>Crittografia:</strong> Tutte le comunicazioni sono cifrate con TLS 1.3 o superiore.</li>
+    <li><strong>Hashing delle Password:</strong> Le password sono hashate con bcrypt e non vengono mai memorizzate in chiaro.</li>
+    <li><strong>Access Control:</strong> Accesso ristretto ai dati sensibili solo al personale autorizzato.</li>
+    <li><strong>Regolari Audit:</strong> Controlli di sicurezza regolari e aggiornamenti delle procedure.</li>
+   </ul>
+   
+   <h3>6.2 Conservazione dei Dati</h3>
+   <ul>
+    <li><strong>Dati Account:</strong> Conservati fintanto l'account è attivo.</li>
+    <li><strong>Chat Locali:</strong> Conservati nel browser dell'utente fino a cancellazione manuale.</li>
+    <li><strong>Log Tecnici:</strong> Conservati per massimo 90 giorni e poi automaticamente cancellati.</li>
+    <li><strong>Dati Richieste Cancellazione:</strong> Cancellati entro 30 giorni dalla richiesta.</li>
+   </ul>
+
+   <h2>7. Modelli Locali e Privacy Avanzata</h2>
+   <p>Per gli utenti che scelgono di utilizzare modelli locali:</p>
+   <ul>
+    <li><strong>Processamento On-Device:</strong> L'inferenza avviene interamente sul dispositivo dell'utente.</li>
+    <li><strong>Nessun Invio Dati:</strong> I prompt e le risposte non vengono inviati a server esterni.</li>
+    <li><strong>Controllo Completo:</strong> L'utente ha il controllo completo del modello e dei dati elaborati.</li>
+    <li><strong>Sessione Temporanea:</strong> I modelli locali sono validi solo per la sessione corrente e non persistono tra sessioni.</li>
+   </ul>
+
+   <h2>8. Cookie e Tecnologie Simili</h2>
+   <p>T-Ai utilizza esclusivamente cookie tecnici necessari per il funzionamento. Per dettagli completi, consulta la nostra <a href="cookies.html">Informativa sui Cookie</a>.</p>
+
+   <h2>9. Minori</h2>
+   <p>T-Ai non è destinato a minori di 13 anni. Non raccogliamo consapevolmente dati personali da minori. Se veniamo a conoscenza che abbiamo raccolto dati personali da un minore senza consenso dei genitori, prendiamo misure per rimuovere tali dati immediatamente.</p>
+
+   <h2>10. Modifiche alla presente Informativa</h2>
+   <p>Ci riserviamo il diritto di modificare la presente informativa sulla privacy in qualsiasi momento. Le modifiche verranno pubblicate su questa pagina con una data di aggiornamento rivista. L'uso continuato dei servizi dopo tali modifiche costituisce accettazione della nuova informativa.</p>
+
+   <h2>11. Contatti e Assistenza Privacy</h2>
+   <p>Per qualsiasi domanda, esercizio dei tuoi diritti o chiarimento relativo al trattamento dei tuoi dati:</p>
+   <ul>
+    <li><strong>Email:</strong> privacy@t-products.com</li>
+    <li><strong>Modulo Self-Service:</strong> Puoi gestire ed eliminare tutti i tuoi dati in completa autonomia e in qualsiasi momento direttamente tramite il pannello Impostazioni dell'applicazione.</li>
+    <li><strong>Tempo di Risposta:</strong> Rispondiamo alle richieste di privacy entro 30 giorni lavorativi.</li>
+   </ul>
+  </div>
+
+  <!-- Official Footer Details -->
+  <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row justify-between gap-4">
+   <div>
+    <p class="font-semibold text-gray-700 dark:text-gray-300">T-Products Inc. / T-Ai Official</p>
+    <p>Software e Servizi di Intelligenza Artificiale</p>
+    <p>VAT: IT12345678901</p>
+   </div>
+   <div class="text-right">
+    <p>Registro delle Imprese: 123456</p>
+    <p>REA: MI-123456789</p>
+   </div>
+  </div>
+ </main>
+ <script>lucide.createIcons();</script>
+
+<script>
+ function applyGlobalAccessibility() {
+  const font = localStorage.getItem('tai-a11y-fontsize') || 'normal';
+  const highContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+  const reduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+  const focusRing = localStorage.getItem('tai-a11y-focusring') === 'true';
+
+  const docEl = document.documentElement;
+  docEl.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-font-xxlarge');
+  if (font === 'large') docEl.classList.add('a11y-font-large');
+  else if (font === 'xlarge') docEl.classList.add('a11y-font-xlarge');
+  else if (font === 'xxlarge') docEl.classList.add('a11y-font-xxlarge');
+
+  docEl.classList.toggle('a11y-high-contrast', highContrast);
+  docEl.classList.toggle('a11y-reduce-motion', reduceMotion);
+  docEl.classList.toggle('a11y-focus-ring', focusRing);
+ }
+ applyGlobalAccessibility();
+</script>
+
+<script id="tai-global-a11y-js">
+  function applyGlobalAccessibility() {
+    const font = localStorage.getItem('tai-a11y-fontsize') || 'normal';
+    const highContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+    const reduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+    const focusRing = localStorage.getItem('tai-a11y-focusring') === 'true';
+    const lineHeight = localStorage.getItem('tai-a11y-lineheight') === 'true';
+    const dyslexicFont = localStorage.getItem('tai-a11y-dyslexic') === 'true';
+    const monochrome = localStorage.getItem('tai-a11y-monochrome') === 'true';
+
+    const docEl = document.documentElement;
+    docEl.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-font-xxlarge');
+    if (font === 'large') docEl.classList.add('a11y-font-large');
+    else if (font === 'xlarge') docEl.classList.add('a11y-font-xlarge');
+    else if (font === 'xxlarge') docEl.classList.add('a11y-font-xxlarge');
+
+    docEl.classList.toggle('a11y-high-contrast', highContrast);
+    docEl.classList.toggle('a11y-reduce-motion', reduceMotion);
+    docEl.classList.toggle('a11y-focus-ring', focusRing);
+    docEl.classList.toggle('a11y-line-height', lineHeight);
+    docEl.classList.toggle('a11y-dyslexic-font', dyslexicFont);
+    docEl.classList.toggle('a11y-monochrome', monochrome);
+
+    if (typeof updateAccessibilityUI === 'function') {
+      updateAccessibilityUI();
+    }
+  }
+  applyGlobalAccessibility();
+</script>
+</body>
+</html>

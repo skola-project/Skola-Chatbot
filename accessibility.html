@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>T-Ai - Accessibility</title>
+ <link rel="icon" href="icon.png?v=3" type="image/png">
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script>tailwind.config = { darkMode: 'class' }</script>
+ <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+ <style>
+  body { font-family: 'Ubuntu', system-ui, -apple-system, sans-serif; }
+  .prose p { margin-bottom: 1rem; line-height: 1.7; }
+  .prose h2 { margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.3rem; font-weight: 700; color: #111827; }
+  .dark .prose h2 { color: #f3f4f6; }
+  .prose h3 { margin-top: 1.5rem; margin-bottom: 0.5rem; font-size: 1.1rem; font-weight: 600; color: #374151; }
+  .dark .prose h3 { color: #d1d5db; }
+  .prose ul { margin-left: 1.5rem; margin-bottom: 1rem; list-style-type: disc; }
+  .prose li { margin-bottom: 0.5rem; }
+  .prose strong { color: #111827; }
+  .dark .prose strong { color: #f3f4f6; }
+ </style>
+
+<style>
+ html.a11y-font-large { font-size: 115% !important; }
+ html.a11y-font-xlarge { font-size: 130% !important; }
+ html.a11y-font-xxlarge { font-size: 145% !important; }
+ html.a11y-high-contrast { filter: contrast(125%); }
+ html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+ html.a11y-focus-ring *:focus-visible { outline: 3px solid #3b82f6 !important; outline-offset: 2px !important; }
+</style>
+
+<style id="tai-global-a11y-css">
+  html.a11y-font-large { font-size: 115% !important; }
+  html.a11y-font-xlarge { font-size: 130% !important; }
+  html.a11y-font-xxlarge { font-size: 145% !important; }
+  html.a11y-high-contrast { filter: contrast(125%); }
+  html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+  html.a11y-focus-ring *:focus-visible { outline: 3px solid #000000 !important; outline-offset: 2px !important; }
+  .dark html.a11y-focus-ring *:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px !important; }
+  html.a11y-line-height * { line-height: 1.8 !important; }
+  html.a11y-dyslexic-font * { font-family: 'Comic Sans MS', 'Chalkboard SE', 'OpenDyslexic', sans-serif !important; }
+  html.a11y-monochrome { filter: grayscale(100%) !important; }
+</style>
+  <link rel="stylesheet" href="site-theme.css?v=2">
+ <link rel="stylesheet" href="ubuntu-font.css">
+</head>
+<body class="bg-white dark:bg-[#0f1012] text-[#1f2937] dark:text-[#e5e7eb] antialiased min-h-screen pb-20">
+
+ <!-- Universal Loading Splash Screen (3 Seconds for Standard Pages) -->
+ <div id="loadingScreen" style="position: fixed; inset: 0; z-index: 99999; background: #000000 !important; color: #ffffff !important; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.4s ease, visibility 0.4s ease; cursor: pointer;">
+  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; max-width: 90%; color: #ffffff !important;">
+   <img src="icon.png?v=3" alt="T-Ai Logo" style="width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;">
+   
+   <div style="width: 32px; height: 32px; border: 3px solid rgba(255, 255, 255, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spinnerPulse 0.75s linear infinite;"></div>
+   
+   <span style="color: #ffffff !important; font-size: 15px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;">T-Ai</span>
+   
+   <p id="loadingDelayedNotice" style="display: none; color: #f3f4f6 !important; font-size: 13px; font-weight: 500; margin-top: 8px; max-width: 280px; line-height: 1.4; opacity: 0; transition: opacity 0.3s ease;">
+    Caricamento sta prendendo più del previsto
+   </p>
+  </div>
+ </div>
+
+ <script>
+  (function() {
+    function hideSplashScreen() {
+      const loader = document.getElementById('loadingScreen');
+      if (loader) {
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        setTimeout(() => {
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 400);
+      }
+    }
+
+    const loaderEl = document.getElementById('loadingScreen');
+    if (loaderEl) loaderEl.addEventListener('click', hideSplashScreen);
+
+    setTimeout(() => {
+      const notice = document.getElementById('loadingDelayedNotice');
+      if (notice) {
+        notice.style.display = 'block';
+        setTimeout(() => { notice.style.opacity = '1'; }, 20);
+      }
+    }, 2200);
+
+    // 3 Seconds for Standard Pages
+    setTimeout(hideSplashScreen, 3000);
+
+    window.addEventListener('load', () => {
+      setTimeout(hideSplashScreen, 2000);
+    });
+  })();
+ </script>
+
+ <header class="sticky top-0 z-20 bg-white/95 dark:bg-[#0f1012]/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+  <div class="max-w-[960px] mx-auto px-6 py-4 flex items-center justify-between">
+   <div class="flex items-center gap-3">
+    <img src="icon.png?v=3" alt="T-Ai Logo" class="w-8 h-8 rounded-full">
+    <span class="font-bold text-lg text-gray-900 dark:text-white">T-Ai</span>
+   </div>
+   <div class="flex items-center gap-2">
+    <a href="privacy.html" class="px-3 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium transition text-gray-600 dark:text-gray-300">Privacy</a>
+    <a href="cookies.html" class="px-3 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium transition text-gray-600 dark:text-gray-300">Cookie</a>
+    <a href="terms.html" class="px-3 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-medium transition text-gray-600 dark:text-gray-300">Termini</a>
+    <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-900 dark:bg-white text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-100 text-sm font-semibold transition ml-2">
+     <i data-lucide="arrow-left" class="w-4 h-4"></i> Torna a T-Ai
+    </a>
+   </div>
+  </div>
+ </header>
+
+ <main class="max-w-[760px] mx-auto px-6 pt-12">
+  <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">Impostazioni Accessibilità</h1>
+  <p class="text-sm text-gray-500 dark:text-gray-400 mt-2">Ultimo aggiornamento: 12 Settembre 2026 • Conforme a WCAG 2.1 AA</p>
+
+  <div class="prose text-gray-600 dark:text-gray-300 mt-8">
+   <h2>1. Impegno per l'Accessibilità</h2>
+   <p>T-Ai si impegna a rendere la propria applicazione accessibile a tutti gli utenti, indipendentemente dalle loro abilità o dai dispositivi utilizzati. Progettiamo seguendo le linee guida WCAG 2.1 AA (Web Content Accessibility Guidelines).</p>
+
+   <h2>2. Funzionalità di Accessibilità</h2>
+   
+   <h3>2.1 Supporto Screen Reader</h3>
+   <ul>
+    <li><strong>Etichette ARIA:</strong> Utilizziamo attributi ARIA per descrivere elementi interattivi e fornire contesto agli screen reader.</li>
+    <li><strong>Navigazione Tastiera:</strong> Tutta l'interfaccia è navigabile tramite tastiera senza l'uso del mouse.</li>
+    <li><strong>Focus Indicators:</strong> Indicatori visibili dello stato di focus per gli utenti che navigano con tastiera.</li>
+    <li><strong>Alt Text:</strong> Immagini e icone hanno testi alternativi descrittivi.</li>
+   </ul>
+
+   <h3>2.2 Supporto Visivo</h3>
+   <ul>
+    <li><strong>Contrasto Colori:</strong> I colori hanno un rapporto di contrasto minimo di 4.5:1 per il testo normale e 3:1 per il testo grande.</li>
+    <li><strong>Dark Mode:</strong> Modalità scura per ridurre l'affaticamento visivo in ambienti con poca luce.</li>
+    <li><strong>Scalabilità:</strong> Il testo può essere ingrandito fino al 200% senza perdita di contenuto o funzionalità.</li>
+    <li><strong>Font sans serif:</strong> Utilizziamo Ubuntu, con opzioni di accessibilità dedicate per migliorare la leggibilità.</li>
+   </ul>
+
+   <h3>2.3 Supporto Motorio</h3>
+   <ul>
+    <li><strong>Navigazione Semplificata:</strong> Layout coerente e prevedibile per facilitare la navigazione.</li>
+    <li><strong>Input Flessibile:</strong> Sufficiente tempo per completare input e azioni.</li>
+    <li><strong>Nessun Contenuto Lampeggiante:</strong> Evitiamo animazioni lampeggianti che possono causare problemi di concentrazione.</li>
+    <li><strong>Controllo Movimento:</strong> Non utilizziamo contenuti in movimento automatico.</li>
+   </ul>
+
+   <h2>3. Impostazioni di Accessibilità</h2>
+   
+   <h3>3.1 Dimensione Caratteri</h3>
+   <p>Puoi regolare la dimensione del testo tramite le impostazioni del browser o utilizzando le scorciatoie standard del sistema operativo (Ctrl + per ingrandire, Ctrl - per ridurre).</p>
+
+   <h3>3.2 Alto Contrasto</h3>
+   <p>T-Ai supporta le impostazioni di alto contrasto del sistema operativo. Abilita l'alto contrasto nelle impostazioni del tuo dispositivo per un'esperienza ottimizzata.</p>
+
+   <h3>3.3 Riduzione Movimento</h3>
+   <p>T-Ai rispetta le impostazioni di riduzione del movimento del sistema operativo. Se hai abilitato questa preferenza, le animazioni verranno ridotte o eliminate.</p>
+
+   <h2>4. Navigazione Tastiera</h2>
+   <ul>
+    <li><strong>Tab:</strong> Spostati tra elementi interattivi</li>
+    <li><strong>Shift + Tab:</strong> Spostati all'indietro tra elementi interattivi</li>
+    <li><strong>Enter/Space:</strong> Attiva elementi selezionati</li>
+    <li><strong>Esc:</strong> Chiude modali e menu</li>
+    <li><strong>Arrow Keys:</strong> Naviga dentro liste e menu</li>
+   </ul>
+
+   <h2>5. Accessibilità delle Funzionalità AI</h2>
+   <ul>
+    <li><strong>Input Vocale:</strong> Supporto per input vocale tramite microfono (quando disponibile nel browser).</li>
+    <li><strong>Output Vocale:</strong> Sintesi vocale per leggere le risposte AI (quando disponibile nel browser).</li>
+    <li><strong>Input Tastiera:</strong> Completamente supportato per chi non può utilizzare il mouse.</li>
+   </ul>
+
+   <h2>6. Segnalazione Problemi di Accessibilità</h2>
+   <p>Se riscontri problemi di accessibilità con T-Ai, ti invitiamo a segnalarceli:</p>
+   <ul>
+    <li><strong>Email:</strong> accessibility@t-products.com</li>
+    <li><strong>GitHub:</strong> https://github.com/ItsMeClocky/T-Ai/issues</li>
+    <li><strong>Descrizione:</strong> Descrivi il problema e il dispositivo/browser che stai utilizzando.</li>
+   </ul>
+
+   <h2>7. Conformità agli Standard</h2>
+   <p>T-Ai si conforma a:</p>
+   <ul>
+    <li><strong>WCAG 2.1 AA:</strong> Web Content Accessibility Guidelines</li>
+    <li><strong>Section 508:</strong> Rehabilitation Act (Stati Uniti)</li>
+    <li><strong>EN 301 549:</strong> Direttiva UE sull'accessibilità dei siti web</li>
+    <li><strong>ADA Standards:</strong> Americans with Disabilities Act</li>
+   </ul>
+
+   <h2>8. Testing e Miglioramento Continuo</h2>
+   <p>Eseguiamo regolarmente test di accessibilità e ci impegniamo a migliorare continuamente l'esperienza per tutti gli utenti. Incorporiamo il feedback della community accessibilità nelle nostre roadmap di sviluppo.</p>
+  </div>
+
+  <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 text-xs text-gray-500 dark:text-gray-400 flex flex-col sm:flex-row justify-between gap-4">
+   <div>
+    <p class="font-semibold text-gray-700 dark:text-gray-300">T-Products Inc. / T-Ai Official</p>
+    <p>Software e Servizi di Intelligenza Artificiale</p>
+   </div>
+  </div>
+ </main>
+ <script>lucide.createIcons();</script>
+
+<script>
+ function applyGlobalAccessibility() {
+  const font = localStorage.getItem('tai-a11y-fontsize') || 'normal';
+  const highContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+  const reduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+  const focusRing = localStorage.getItem('tai-a11y-focusring') === 'true';
+
+  const docEl = document.documentElement;
+  docEl.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-font-xxlarge');
+  if (font === 'large') docEl.classList.add('a11y-font-large');
+  else if (font === 'xlarge') docEl.classList.add('a11y-font-xlarge');
+  else if (font === 'xxlarge') docEl.classList.add('a11y-font-xxlarge');
+
+  docEl.classList.toggle('a11y-high-contrast', highContrast);
+  docEl.classList.toggle('a11y-reduce-motion', reduceMotion);
+  docEl.classList.toggle('a11y-focus-ring', focusRing);
+ }
+ applyGlobalAccessibility();
+</script>
+
+<script id="tai-global-a11y-js">
+  function applyGlobalAccessibility() {
+    const font = localStorage.getItem('tai-a11y-fontsize') || 'normal';
+    const highContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+    const reduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+    const focusRing = localStorage.getItem('tai-a11y-focusring') === 'true';
+    const lineHeight = localStorage.getItem('tai-a11y-lineheight') === 'true';
+    const dyslexicFont = localStorage.getItem('tai-a11y-dyslexic') === 'true';
+    const monochrome = localStorage.getItem('tai-a11y-monochrome') === 'true';
+
+    const docEl = document.documentElement;
+    docEl.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-font-xxlarge');
+    if (font === 'large') docEl.classList.add('a11y-font-large');
+    else if (font === 'xlarge') docEl.classList.add('a11y-font-xlarge');
+    else if (font === 'xxlarge') docEl.classList.add('a11y-font-xxlarge');
+
+    docEl.classList.toggle('a11y-high-contrast', highContrast);
+    docEl.classList.toggle('a11y-reduce-motion', reduceMotion);
+    docEl.classList.toggle('a11y-focus-ring', focusRing);
+    docEl.classList.toggle('a11y-line-height', lineHeight);
+    docEl.classList.toggle('a11y-dyslexic-font', dyslexicFont);
+    docEl.classList.toggle('a11y-monochrome', monochrome);
+
+    if (typeof updateAccessibilityUI === 'function') {
+      updateAccessibilityUI();
+    }
+  }
+  applyGlobalAccessibility();
+</script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>T-Ai - Feature Vincenti</title>
+ <link rel="icon" href="icon.png?v=3" type="image/png">
+ <script src="https://cdn.tailwindcss.com"></script>
+ <script>tailwind.config = { darkMode: 'class' }</script>
+ <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+ <style>
+  body { font-family: 'Ubuntu', sans-serif; }
+  .gemini-gradient {
+    background: linear-gradient(135deg, #ff5a5f 0%, #e11d48 55%, #ff7a3c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .dark .gemini-gradient {
+    background: linear-gradient(135deg, #ff8a8a 0%, #ff4d5a 50%, #ff9a5c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+ </style>
+
+<style>
+ html.a11y-font-large { font-size: 115% !important; }
+ html.a11y-font-xlarge { font-size: 130% !important; }
+ html.a11y-font-xxlarge { font-size: 145% !important; }
+ html.a11y-high-contrast { filter: contrast(125%); }
+ html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+ html.a11y-focus-ring *:focus-visible { outline: 3px solid #3b82f6 !important; outline-offset: 2px !important; }
+</style>
+
+<style id="tai-global-a11y-css">
+  html.a11y-font-large { font-size: 115% !important; }
+  html.a11y-font-xlarge { font-size: 130% !important; }
+  html.a11y-font-xxlarge { font-size: 145% !important; }
+  html.a11y-high-contrast { filter: contrast(125%); }
+  html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after { animation: none !important; transition: none !important; }
+  html.a11y-focus-ring *:focus-visible { outline: 3px solid #000000 !important; outline-offset: 2px !important; }
+  .dark html.a11y-focus-ring *:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px !important; }
+  html.a11y-line-height * { line-height: 1.8 !important; }
+  html.a11y-dyslexic-font * { font-family: 'Comic Sans MS', 'Chalkboard SE', 'OpenDyslexic', sans-serif !important; }
+  html.a11y-monochrome { filter: grayscale(100%) !important; }
+</style>
+  <link rel="stylesheet" href="site-theme.css?v=2">
+ <link rel="stylesheet" href="ubuntu-font.css">
+</head>
+<body class="bg-white dark:bg-[#131314] text-[#1f1f1f] dark:text-[#e3e3e3] antialiased min-h-screen pb-20">
+
+ <!-- Universal Loading Splash Screen (3 Seconds for Standard Pages) -->
+ <div id="loadingScreen" style="position: fixed; inset: 0; z-index: 99999; background: #000000 !important; color: #ffffff !important; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.4s ease, visibility 0.4s ease; cursor: pointer;">
+  <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; max-width: 90%; color: #ffffff !important;">
+   <img src="icon.png?v=3" alt="T-Ai Logo" style="width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;">
+   
+   <div style="width: 32px; height: 32px; border: 3px solid rgba(255, 255, 255, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spinnerPulse 0.75s linear infinite;"></div>
+   
+   <span style="color: #ffffff !important; font-size: 15px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;">T-Ai</span>
+   
+   <p id="loadingDelayedNotice" style="display: none; color: #f3f4f6 !important; font-size: 13px; font-weight: 500; margin-top: 8px; max-width: 280px; line-height: 1.4; opacity: 0; transition: opacity 0.3s ease;">
+    Caricamento sta prendendo più del previsto
+   </p>
+  </div>
+ </div>
+
+ <script>
+  (function() {
+    function hideSplashScreen() {
+      const loader = document.getElementById('loadingScreen');
+      if (loader) {
+        loader.style.opacity = '0';
+        loader.style.pointerEvents = 'none';
+        setTimeout(() => {
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 400);
+      }
+    }
+
+    const loaderEl = document.getElementById('loadingScreen');
+    if (loaderEl) loaderEl.addEventListener('click', hideSplashScreen);
+
+    setTimeout(() => {
+      const notice = document.getElementById('loadingDelayedNotice');
+      if (notice) {
+        notice.style.display = 'block';
+        setTimeout(() => { notice.style.opacity = '1'; }, 20);
+      }
+    }, 2200);
+
+    // 3 Seconds for Standard Pages
+    setTimeout(hideSplashScreen, 3000);
+
+    window.addEventListener('load', () => {
+      setTimeout(hideSplashScreen, 2000);
+    });
+  })();
+ </script>
+
+
+ <!-- Header -->
+ <header class="sticky top-0 z-20 bg-white/80 dark:bg-[#131314]/80 backdrop-blur-xl border-b border-[#e5e7eb] dark:border-[#2a2b2f]">
+  <div class="max-w-[960px] mx-auto px-6 py-4 flex items-center justify-between">
+   <div class="flex items-center gap-3">
+    <img src="icon.png?v=3" alt="T-Ai" class="w-8 h-8 rounded-full">
+    <span class="font-semibold text-lg">T-Ai Roadmap</span>
+   </div>
+   <a href="index.html" class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#f0f4f9] dark:bg-[#1e1f20] hover:bg-[#e4e8ee] dark:hover:bg-[#2a2b2f] text-sm font-medium transition">
+    <i data-lucide="arrow-left" class="w-4 h-4"></i> Torna alla Chat
+   </a>
+  </div>
+ </header>
+
+ <main class="max-w-[840px] mx-auto px-6 pt-16">
+  <div class="text-center mb-16">
+   <h1 class="text-4xl md:text-5xl font-bold mb-4 gemini-gradient">T-Ai's Features</h1>
+   <p class="text-xl text-[#5f6368] dark:text-[#9aa0a6]">Analisi competitiva contro Meta, Google, OpenAI e Microsoft</p>
+   <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-[#1a73e8]/10 text-[#1a73e8] rounded-full text-sm font-semibold">
+    <i data-lucide="crosshairs" class="w-4 h-4"></i> vs Meta AI vs Gemini vs ChatGPT vs Copilot
+   </div>
+  </div>
+
+  <!-- Primo set -->
+  <div class="space-y-8 mb-16">
+   <h2 class="text-2xl font-bold border-b border-[#e5e7eb] dark:border-[#2a2b2f] pb-3 mb-6">Primo Set di Funzioni</h2>
+
+   <!-- Feature 1 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold rounded-full uppercase tracking-wider">Killer del competitor</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Memoria persistente cross-sessione controllata dall'utente</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">T-Ai ricorda tutto quello che l'utente ha detto in conversazioni precedenti, ma con un pannello di controllo totalmente trasparente dove si vede esattamente cosa e' memorizzato, modificabile e cancellabile voce per voce in qualsiasi momento.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> ChatGPT ha la memoria ma e' opaca e inaffidabile. Gemini non ce l'ha cross-sessione. Dare controllo totale all'utente batte chiunque sulla fiducia.
+    </div>
+   </div>
+
+   <!-- Feature 2 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider">Feature unica</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Modalita' avvocato del diavolo integrata</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Con un solo click l'utente attiva la modalita' in cui T-Ai smonta attivamente ogni idea o piano proposto, trovando i punti deboli, i rischi nascosti e le contraddizioni logiche, come un consulente che viene pagato per dire di no.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Nessun chatbot mainstream lo fa per default: tutti sono ottimizzati per compiacere l'utente. Meta AI, Copilot e ChatGPT evitano il conflitto per mantenere la soddisfazione dell'utente. T-Ai diventa lo strumento piu' onesto sul mercato.
+    </div>
+   </div>
+
+   <!-- Feature 3 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold rounded-full uppercase tracking-wider">Vantaggio tecnico</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Modalita' offline con modello locale leggero</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">T-Ai scarica un modello quantizzato compatto nel browser tramite WebGPU e risponde anche senza connessione internet, sincronizzandosi poi quando la rete torna disponibile. Zero latenza, zero costi di API, zero dipendenza dai server.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Nessuno dei big four offre vera inferenza offline nel browser. E' un vantaggio tecnico concreto per utenti mobili, zone con connessione scarsa e casi d'uso privacy-first.
+    </div>
+   </div>
+
+   <!-- Feature 4 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold rounded-full uppercase tracking-wider">Killer del competitor</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Personas specializzate configurabili senza prompt engineering</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">L'utente sceglie il ruolo di T-Ai da un catalogo curato: medico di base, commercialista, coach sportivo, revisore di codice, editor editoriale. Ogni persona ha istruzioni di sistema ottimizzate, tono calibrato e limiti etici chiari, attivabili con un click senza scrivere un singolo prompt.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> ChatGPT richiede prompt engineering manuale per ottenere lo stesso risultato. T-Ai democratizza l'accesso a conversazioni specializzate per utenti non tecnici.
+    </div>
+   </div>
+
+   <!-- Feature 5 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider">Feature unica</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Modalita' pensiero lento con source espliciti</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Oltre alla risposta normale, T-Ai offre una modalita' in cui mostra passo per passo il ragionamento completo, le assunzioni fatte, i dubbi irrisolti e le fonti citate con grado di affidabilita' stimata. L'utente vede dove l'IA e' sicura e dove sta solo ipotizzando.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Google e OpenAI mostrano il pensiero come feature premium e lo nascondono nei dettagli. T-Ai lo rende uno standard trasparente, costruendo fiducia genuina.
+    </div>
+   </div>
+
+   <!-- Feature 6 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold rounded-full uppercase tracking-wider">Vantaggio tecnico</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Collaborazione multi-utente sullo stesso contesto in tempo reale</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Piu' persone possono entrare nella stessa sessione di T-Ai con un link, vedere la cronologia, aggiungere messaggi e annotare le risposte dell'IA contemporaneamente, come un Google Docs della conversazione intelligente. Perfetto per team, famiglie o sessioni di studio condivise.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Nessun chatbot dei big tech supporta collaborazione sincrona multi-utente su una singola chat. E' un mercato completamente libero da presidiare.
+    </div>
+   </div>
+  </div>
+
+  <!-- Secondo set -->
+  <div class="space-y-8">
+   <h2 class="text-2xl font-bold border-b border-[#e5e7eb] dark:border-[#2a2b2f] pb-3 mb-6">Secondo Set di Funzioni (Nuove Armi)</h2>
+
+   <!-- Feature 7 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider">Feature unica</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Modalita' conversazione socratica</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Invece di dare risposte dirette, T-Ai entra in una modalita' in cui guida l'utente a trovare da solo la soluzione attraverso domande mirate, contraddizioni costruttive e spunti progressivi. Imparare diventa un dialogo, non un copia-incolla di risposte.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Tutti i big tech sono ottimizzati per dare risposte veloci. T-Ai occupa il mercato dell'apprendimento profondo e del pensiero critico, un segmento che nessuno presidia seriamente.
+    </div>
+   </div>
+
+   <!-- Feature 8 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold rounded-full uppercase tracking-wider">Vantaggio tecnico</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Analisi del tono emotivo in tempo reale con adattamento automatico</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">T-Ai rileva il registro emotivo dei messaggi dell'utente (frustrazione, entusiasmo, confusione, stanchezza) e adatta dinamicamente lunghezza, tono e stile delle risposte senza che l'utente debba chiederlo. Se sei esausto ricevi risposte piu' brevi e dirette, se sei curioso ricevi approfondimenti.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Meta AI e Copilot rispondono sempre con lo stesso tono standardizzato. Un'IA che ti legge davvero crea un legame di utilita' che nessun competitor ha ancora costruito a livello di prodotto.
+    </div>
+   </div>
+
+   <!-- Feature 9 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold rounded-full uppercase tracking-wider">Killer del competitor</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Storico delle decisioni con log consultabile</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">T-Ai tiene un registro strutturato di tutte le decisioni importanti prese dall'utente nelle conversazioni precedenti (scelte di progetto, preferenze dichiarate, decisioni di vita) e le usa come contesto attivo nelle sessioni future. L'utente puo' esportarlo, filtrarlo e citarlo in nuove conversazioni.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> ChatGPT dimentica o ricorda in modo casuale. T-Ai diventa il primo chatbot con una vera memoria decisionale strutturata, uno strumento di autoriflessione che i competitor non hanno.
+    </div>
+   </div>
+
+   <!-- Feature 10 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider">Feature unica</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Modalita' stealth per argomenti sensibili</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Una sessione protetta con crittografia locale, nessuna sincronizzazione cloud, nessun log conservato sui server, attivabile con un PIN separato. Pensata per conversazioni su salute, finanza personale, relazioni o qualsiasi tema che l'utente non vuole legato al suo profilo permanente.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Google e Microsoft conservano tutto per addestrare i modelli e vendere pubblicita'. Una modalita' zero-retention certificata e' un posizionamento di fiducia che i big tech strutturalmente non possono copiare senza stravolgere il loro business model.
+    </div>
+   </div>
+
+   <!-- Feature 11 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold rounded-full uppercase tracking-wider">Vantaggio tecnico</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Generazione di workflow eseguibili direttamente in chat</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">L'utente descrive un processo in linguaggio naturale e T-Ai lo trasforma in un workflow interattivo con step cliccabili, checklist dinamiche e promemoria integrati, tutto dentro la chat, senza uscire verso Notion, Trello o altri strumenti esterni.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Copilot integra Microsoft 365 ma solo se hai l'abbonamento enterprise. T-Ai porta la gestione dei processi dentro la chat per chiunque, abbattendo la barriera di accesso agli strumenti di produttivita'.
+    </div>
+   </div>
+
+   <!-- Feature 12 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold rounded-full uppercase tracking-wider">Killer del competitor</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Confronto multiplo di risposte con votazione</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Per ogni domanda importante, T-Ai genera automaticamente tre risposte con approcci diversi (conservatore, creativo e tecnico) mostrate in parallelo. L'utente vota la migliore, e il sistema impara nel tempo quale stile preferisce per ogni tipo di richiesta.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> ChatGPT da' una sola risposta e basta, l'utente deve rigenerare manualmente. T-Ai introduce la scelta consapevole come standard, trasformando ogni interazione in un ciclo di miglioramento personalizzato.
+    </div>
+   </div>
+   
+   <!-- Feature 13 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider">Feature unica (Richiesta)</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Sincronizzazione sicura cross-dispositivo legata all'account</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Tutti i dati (conversazioni, memorie, preferenze, file, workflow) vengono sincronizzati in tempo reale sui dispositivi con lo stesso account. Isolamento totale garantito a livello crittografico.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> ChatGPT sincronizza per account ma senza isolamento crittografico verificabile lato client. T-Ai rende il confine di sicurezza visibile e auditabile, costruendo fiducia concreta.
+    </div>
+   </div>
+
+   <!-- Feature 14 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold rounded-full uppercase tracking-wider">Vantaggio tecnico (Richiesta)</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Aggiornamento automatico dei contenuti ogni 5 minuti</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">T-Ai usa WebSocket persistenti e polling intelligente per aggiornare in background notizie, dati, meteo e feed live. Il contenuto si aggiorna ogni 5 minuti nella stessa sessione senza ricaricare la pagina.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Gemini e Copilot richiedono una nuova query per ottenere dati aggiornati. T-Ai porta l'informazione aggiornata dentro la sessione attiva come una app nativa, non un sito statico.
+    </div>
+   </div>
+
+   <!-- Feature 15 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold rounded-full uppercase tracking-wider">Killer del competitor</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Risposta garantita in meno di 2 secondi con SLA pubblico</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">T-Ai pubblica un SLA verificabile: la prima risposta arriva entro 2 secondi, con indicatore live nel footer. Se non viene rispettato, l'utente riceve crediti automatici.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> ChatGPT e Gemini hanno latenze variabili e non pubblicano SLA per utenti consumer. Un impegno pubblico misurabile trasforma la performance in leva di fiducia commerciale.
+    </div>
+   </div>
+
+   <!-- Feature 16 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold rounded-full uppercase tracking-wider">Feature unica</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Modalita' giornalista: T-Ai intervista l'utente</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Prima di rispondere a richieste complesse, T-Ai attiva un'intervista con 3-7 domande mirate per costruire un brief completo. Solo dopo produce una risposta profonda.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Tutti i competitor rispondono subito con informazioni incomplete. T-Ai introduce la raccolta del contesto come standard, producendo risposte di qualita' consulenziale senza richiedere prompt engineering.
+    </div>
+   </div>
+
+   <!-- Feature 17 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold rounded-full uppercase tracking-wider">Vantaggio tecnico</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Export della conversazione in qualsiasi formato con un click</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Ogni conversazione e' esportabile istantaneamente in PDF, Markdown, Word, JSON strutturato o slide, direttamente dalla chat. Il formato viene suggerito automaticamente.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> Meta AI non ha export. ChatGPT esporta solo in JSON grezzo. T-Ai trasforma ogni conversazione in un asset riutilizzabile immediatamente.
+    </div>
+   </div>
+
+   <!-- Feature 18 -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-2xl p-6 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="flex items-center gap-2 mb-3">
+     <span class="px-3 py-1 bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 text-xs font-bold rounded-full uppercase tracking-wider">Killer del competitor</span>
+    </div>
+    <h3 class="text-xl font-semibold mb-2">Audit trail di tutte le modifiche alle risposte</h3>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] mb-4">Ogni volta che T-Ai aggiorna o corregge una risposta precedente, l'utente vede un log chiaro con la vecchia e nuova versione e il motivo. Nessuna risposta sparisce silenziosamente.</p>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Perché vince:</strong> OpenAI ha modificato retroattivamente comportamenti del modello senza avvisare. Un audit trail pubblico rende T-Ai lo strumento piu' affidabile per uso professionale.
+    </div>
+   </div>
+
+  </div>
+ 
+   <!-- New Features -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 flex items-center justify-center mb-6">
+     <i data-lucide="globe" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Ricerca Web in Tempo Reale</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     Proprio come Gemini o Copilot, T-Ai è in grado di cercare informazioni aggiornate sul web istantaneamente per garantirti sempre le risposte più precise.
+    </p>
+   </div>
+
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 flex items-center justify-center mb-6">
+     <i data-lucide="mic-2" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Advanced Voice Mode</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     Ispirato a ChatGPT, puoi interagire in modo vocale avanzato per conversazioni naturali, continue e ad alta fedeltà.
+    </p>
+   </div>
+
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center mb-6">
+     <i data-lucide="bot" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Antigravity Agent Mode</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     T-Ai non è solo un chatbot. Grazie alla modalità Agente, può scomporsi in sub-agents per risolvere compiti complessi in autonomia.
+    </p>
+   </div>
+
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center mb-6">
+     <i data-lucide="pen-line" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Artifacts & Canvas</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     Sulla scia di Claude, T-Ai ti offre un ambiente separato dedicato alla stesura di articoli, documenti e programmazione di codice lungo.
+    </p>
+   </div>
+
+
+   <!-- T-Clockwork Feature -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-600/20 to-orange-500/20 text-red-600 flex items-center justify-center mb-6">
+     <i data-lucide="clock" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">T-Clockwork</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed mb-4">
+     Dì a T-Ai cosa fare sui tuoi servizi preferiti in linguaggio naturale. Invia email, crea documenti, aggiorna fogli di calcolo e altro ancora — tutto senza uscire dalla chat.
+    </p>
+    <div class="flex flex-wrap gap-2 mb-4">
+     <span class="px-3 py-1 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-full text-xs font-medium">Gmail</span>
+     <span class="px-3 py-1 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-full text-xs font-medium">Sheets</span>
+     <span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-full text-xs font-medium">Docs</span>
+     <span class="px-3 py-1 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-600 dark:text-yellow-400 rounded-full text-xs font-medium">Drive</span>
+     <span class="px-3 py-1 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-full text-xs font-medium">Outlook</span>
+     <span class="px-3 py-1 bg-teal-50 dark:bg-teal-900/20 text-teal-600 dark:text-teal-400 rounded-full text-xs font-medium">Excel</span>
+     <span class="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-medium">OneDrive</span>
+    </div>
+    <div class="bg-white dark:bg-[#131314] p-4 rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-sm text-gray-500 dark:text-gray-400">
+     <strong>Supporta:</strong> Google Workspace (Gmail, Sheets, Docs, Drive, Calendar) e Microsoft 365 (Outlook, Excel, Word, OneDrive, Teams).
+    </div>
+   </div>
+
+   <!-- Installazione Multi-Piattaforma -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-green-100 to-blue-100 dark:from-green-900/30 dark:to-blue-900/30 text-green-600 flex items-center justify-center mb-6">
+     <i data-lucide="download-cloud" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Installazione Multi-Piattaforma</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed mb-4">
+     Installa T-Ai come app nativa su qualsiasi dispositivo: PC (Linux KDE, Windows, macOS), Android e iOS/iPadOS. Tutorial guidati per ogni piattaforma inclusi.
+    </p>
+    <div class="grid grid-cols-3 gap-3">
+     <div class="p-3 bg-white dark:bg-[#131314] rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-center">
+      <i data-lucide="monitor" class="w-6 h-6 mx-auto mb-2 text-blue-600"></i>
+      <span class="text-xs font-medium">Desktop</span>
+     </div>
+     <div class="p-3 bg-white dark:bg-[#131314] rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-center">
+      <i data-lucide="smartphone" class="w-6 h-6 mx-auto mb-2 text-green-600"></i>
+      <span class="text-xs font-medium">Android</span>
+     </div>
+     <div class="p-3 bg-white dark:bg-[#131314] rounded-xl border border-gray-100 dark:border-[#2a2b2f] text-center">
+      <i data-lucide="tablet-smartphone" class="w-6 h-6 mx-auto mb-2 text-gray-600"></i>
+      <span class="text-xs font-medium">iOS / iPad</span>
+     </div>
+    </div>
+   </div>
+
+ 
+   <!-- New Features -->
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 flex items-center justify-center mb-6">
+     <i data-lucide="globe" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Ricerca Web in Tempo Reale</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     Proprio come Gemini o Copilot, T-Ai è in grado di cercare informazioni aggiornate sul web istantaneamente per garantirti sempre le risposte più precise.
+    </p>
+   </div>
+
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 flex items-center justify-center mb-6">
+     <i data-lucide="mic-2" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Advanced Voice Mode</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     Ispirato a ChatGPT, puoi interagire in modo vocale avanzato per conversazioni naturali, continue e ad alta fedeltà.
+    </p>
+   </div>
+
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center mb-6">
+     <i data-lucide="bot" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Antigravity Agent Mode</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     T-Ai non è solo un chatbot. Grazie alla modalità Agente, può scomporsi in sub-agents per risolvere compiti complessi in autonomia.
+    </p>
+   </div>
+
+   <div class="bg-[#f8fafc] dark:bg-[#1e1f20] rounded-3xl p-8 border border-[#e5e7eb] dark:border-[#2a2b2f]">
+    <div class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center mb-6">
+     <i data-lucide="pen-line" class="w-6 h-6"></i>
+    </div>
+    <h2 class="text-2xl font-semibold mb-3">Artifacts & Canvas</h2>
+    <p class="text-[#5f6368] dark:text-[#9aa0a6] leading-relaxed">
+     Sulla scia di Claude, T-Ai ti offre un ambiente separato dedicato alla stesura di articoli, documenti e programmazione di codice lungo.
+    </p>
+   </div>
+
+ </main>
+  <!-- Footer -->
+  <footer class="border-t border-[#e5e7eb] dark:border-[#282a2c] py-6 px-4 bg-white dark:bg-[#131314] mt-12">
+    <div class="max-w-[840px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#5f6368] dark:text-[#9aa0a6]">
+      <span class="font-bold text-[#1f1f1f] dark:text-[#e3e3e3]">T-Products Inc.</span>
+      <div class="flex gap-4">
+        <a href="terms.html" class="hover:text-[#1f1f1f] dark:hover:text-[#e3e3e3] transition">Termini</a>
+        <a href="privacy.html" class="hover:text-[#1f1f1f] dark:hover:text-[#e3e3e3] transition">Privacy</a>
+        <a href="cookies.html" class="hover:text-[#1f1f1f] dark:hover:text-[#e3e3e3] transition">Cookie</a>
+      </div>
+    </div>
+  </footer>
+
+ 
+ <script>lucide.createIcons();</script>
+
+ <script id="tai-global-a11y-js">
+  function applyGlobalAccessibility() {
+    const font = localStorage.getItem('tai-a11y-fontsize') || 'normal';
+    const highContrast = localStorage.getItem('tai-a11y-highcontrast') === 'true';
+    const reduceMotion = localStorage.getItem('tai-a11y-reducemotion') === 'true';
+    const focusRing = localStorage.getItem('tai-a11y-focusring') === 'true';
+    const lineHeight = localStorage.getItem('tai-a11y-lineheight') === 'true';
+    const dyslexicFont = localStorage.getItem('tai-a11y-dyslexic') === 'true';
+    const monochrome = localStorage.getItem('tai-a11y-monochrome') === 'true';
+
+    const docEl = document.documentElement;
+    docEl.classList.remove('a11y-font-large', 'a11y-font-xlarge', 'a11y-font-xxlarge');
+    if (font === 'large') docEl.classList.add('a11y-font-large');
+    else if (font === 'xlarge') docEl.classList.add('a11y-font-xlarge');
+    else if (font === 'xxlarge') docEl.classList.add('a11y-font-xxlarge');
+
+    docEl.classList.toggle('a11y-high-contrast', highContrast);
+    docEl.classList.toggle('a11y-reduce-motion', reduceMotion);
+    docEl.classList.toggle('a11y-focus-ring', focusRing);
+    docEl.classList.toggle('a11y-line-height', lineHeight);
+    docEl.classList.toggle('a11y-dyslexic-font', dyslexicFont);
+    docEl.classList.toggle('a11y-monochrome', monochrome);
+
+    if (typeof updateAccessibilityUI === 'function') {
+      updateAccessibilityUI();
+    }
+  }
+  applyGlobalAccessibility();
+</script>
+</body>
+</html>
